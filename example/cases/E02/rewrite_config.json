@@ -1,0 +1,16 @@
+{
+  "language": "auto",
+  "genre": "research_paper",
+  "locked_targets": [
+    "E05"
+  ],
+  "locked_paragraphs": [],
+  "preserve_terms": [
+    "自适应反馈（AF）"
+  ],
+  "author_preferences": {
+    "max_trim_ratio": 0.3,
+    "allow_ordinals": true,
+    "allow_split": true
+  }
+}
