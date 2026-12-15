@@ -1,0 +1,59 @@
+{
+  "case_id": "E02",
+  "docx": "E02_公开样例.docx",
+  "docx_sha256": "ddb49c69e124febb2094f5e79ea554a6a8765b1f49bb4e87eb39350256333086",
+  "paragraphs_total": 7,
+  "highlights_total": 8,
+  "targets_total": 5,
+  "label_source": "docx_labels",
+  "target_paragraphs": [
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "paragraphs_out_of_scope": 2,
+  "scope_rule": "只处理编号/高亮定位的目标段落；未编号段落逐字不改；不改写范围外内容。",
+  "config": {
+    "applied": true,
+    "file": "rewrite_config.json",
+    "language": "auto",
+    "genre": "research_paper",
+    "locked_targets": [
+      "E05"
+    ],
+    "locked_paragraphs": [],
+    "preserve_terms": [
+      "自适应反馈（AF）"
+    ],
+    "author_preferences": {
+      "max_trim_ratio": 0.3,
+      "allow_ordinals": true,
+      "allow_split": true
+    },
+    "ignored_keys": []
+  },
+  "inputs": [
+    {
+      "name": "E02_公开样例.docx",
+      "bytes": 1563,
+      "sha256": "ddb49c69e124febb2094f5e79ea554a6a8765b1f49bb4e87eb39350256333086"
+    },
+    {
+      "name": "doc_markup.txt",
+      "bytes": 723,
+      "sha256": "ceab5ddf632a82c9ebafc74ee7e9e5e575ea35e92488f46b52126f223dd65207"
+    },
+    {
+      "name": "input.json",
+      "bytes": 420,
+      "sha256": "5acd95db90dae9ddf73900e6d1c3e6e45d1d563f41b6011dec285f8362906c67"
+    },
+    {
+      "name": "rewrite_config.json",
+      "bytes": 285,
+      "sha256": "6b139a673eb8a9731dd165dd5dd9ae456e6a904903f131d4cd60a5eaa6666fe8"
+    }
+  ]
+}
