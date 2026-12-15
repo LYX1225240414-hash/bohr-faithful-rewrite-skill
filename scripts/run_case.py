@@ -907,7 +907,6 @@ def main():
         "deliverables": {name: name for name in ARTIFACTS},
         "counts": counts,
         "inputs": {
-            "input_dir_label": os.path.basename(os.path.normpath(args.input)),
             "input_file_count": len(rels),
             "docx": docx_rel,
             "docx_sha256": scope["docx_sha256"],
