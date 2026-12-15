@@ -1,16 +1,16 @@
 {
   "case_id": "P01",
-  "count": 22,
+  "count": 21,
   "dangling": 0,
   "rows": [
     {
       "check_id": "E01-01",
       "target_id": "E01",
       "category": "filler",
-      "quote": "众所周知",
+      "quote": "众所周知，",
       "paragraph_index": 2,
       "start": 4,
-      "end": 8,
+      "end": 9,
       "verified": true
     },
     {
@@ -47,10 +47,10 @@
       "check_id": "E02-01",
       "target_id": "E02",
       "category": "filler",
-      "quote": "值得注意的是",
+      "quote": "值得注意的是，",
       "paragraph_index": 3,
       "start": 4,
-      "end": 10,
+      "end": 11,
       "verified": true
     },
     {
@@ -87,10 +87,10 @@
       "check_id": "E04-01",
       "target_id": "E04",
       "category": "filler",
-      "quote": "综上所述",
+      "quote": "，综上所述，",
       "paragraph_index": 5,
-      "start": 41,
-      "end": 45,
+      "start": 40,
+      "end": 46,
       "verified": true
     },
     {
@@ -181,16 +181,6 @@
       "paragraph_index": 8,
       "start": 108,
       "end": 112,
-      "verified": true
-    },
-    {
-      "check_id": "E07-03",
-      "target_id": "E07",
-      "category": "booster",
-      "quote": "first",
-      "paragraph_index": 8,
-      "start": 77,
-      "end": 82,
       "verified": true
     },
     {
@@ -229,10 +219,10 @@
       "check_id": "E01-01",
       "target_id": "E01",
       "category": "filler",
-      "quote": "众所周知",
+      "quote": "众所周知，",
       "paragraph_index": 2,
       "start": 4,
-      "end": 8,
+      "end": 9,
       "verified": true
     },
     {
@@ -269,10 +259,10 @@
       "check_id": "E02-01",
       "target_id": "E02",
       "category": "filler",
-      "quote": "值得注意的是",
+      "quote": "值得注意的是，",
       "paragraph_index": 3,
       "start": 4,
-      "end": 10,
+      "end": 11,
       "verified": true
     },
     {
@@ -309,10 +299,10 @@
       "check_id": "E04-01",
       "target_id": "E04",
       "category": "filler",
-      "quote": "综上所述",
+      "quote": "，综上所述，",
       "paragraph_index": 5,
-      "start": 41,
-      "end": 45,
+      "start": 40,
+      "end": 46,
       "verified": true
     },
     {
@@ -403,16 +393,6 @@
       "paragraph_index": 8,
       "start": 108,
       "end": 112,
-      "verified": true
-    },
-    {
-      "check_id": "E07-03",
-      "target_id": "E07",
-      "category": "booster",
-      "quote": "first",
-      "paragraph_index": 8,
-      "start": 77,
-      "end": 82,
       "verified": true
     },
     {
