@@ -548,7 +548,6 @@
     "artifacts": 10
   },
   "inputs": {
-    "input_dir_label": "P01_in",
     "input_file_count": 4,
     "docx": "P01_公开开发案例.docx",
     "docx_sha256": "7f24ea439ab23abe804a37f83cb5a6cc140ec5a32a3c72c1ee9b1dc61560770d",
