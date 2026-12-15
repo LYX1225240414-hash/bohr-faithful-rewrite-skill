@@ -1,0 +1,493 @@
+{
+  "case_id": "E02",
+  "policy": "faithful_rewrite_preserve_facts",
+  "count": 5,
+  "targets": [
+    {
+      "target_id": "E01",
+      "paragraph_index": 2,
+      "unit": "paragraph",
+      "label_found": true,
+      "label_source": "docx_labels",
+      "language": "en",
+      "original_text": "First, the pilot recruited 48 undergraduates. Second, each student completed two surveys. Finally, the logs were coded for dropout.",
+      "revised_text": "The pilot recruited 48 undergraduates. Each student completed two surveys. The logs were coded for dropout.",
+      "paragraph_original": "First, the pilot recruited 48 undergraduates. Second, each student completed two surveys. Finally, the logs were coded for dropout.",
+      "paragraph_revised": "The pilot recruited 48 undergraduates. Each student completed two surveys. The logs were coded for dropout.",
+      "chars_before": 113,
+      "chars_after": 92,
+      "status": "rewritten",
+      "all_highlights_addressed": true,
+      "highlights": [
+        {
+          "text": "First,",
+          "start": 0,
+          "end": 6,
+          "addressed": true
+        },
+        {
+          "text": "Second,",
+          "start": 46,
+          "end": 53,
+          "addressed": true
+        },
+        {
+          "text": "Finally,",
+          "start": 90,
+          "end": 98,
+          "addressed": true
+        }
+      ],
+      "edits": [
+        {
+          "rule": "en_mechanical_ordinal",
+          "category": "mechanical_structure",
+          "before": "First, ",
+          "after": ""
+        },
+        {
+          "rule": "en_mechanical_ordinal",
+          "category": "mechanical_structure",
+          "before": ". Second, ",
+          "after": ". "
+        },
+        {
+          "rule": "en_mechanical_ordinal",
+          "category": "mechanical_structure",
+          "before": ". Finally, ",
+          "after": ". "
+        }
+      ],
+      "guard": "ok",
+      "fidelity": {
+        "ok": true,
+        "violations": [],
+        "categories": {
+          "number": {
+            "original": {
+              "48": 1
+            },
+            "revised": {
+              "48": 1
+            },
+            "missing": [],
+            "added": []
+          },
+          "citation": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "negation": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "hedge": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "booster": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "status": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "direction": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "term": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          }
+        }
+      }
+    },
+    {
+      "target_id": "E02",
+      "paragraph_index": 3,
+      "unit": "paragraph",
+      "label_found": true,
+      "label_source": "docx_labels",
+      "language": "zh",
+      "original_text": "干预组完成率为 68.4%。这一结果说明干预组完成率为 68.4%。",
+      "revised_text": "干预组完成率为 68.4%。",
+      "paragraph_original": "干预组完成率为 68.4%。这一结果说明干预组完成率为 68.4%。",
+      "paragraph_revised": "干预组完成率为 68.4%。",
+      "chars_before": 32,
+      "chars_after": 13,
+      "status": "rewritten",
+      "all_highlights_addressed": true,
+      "highlights": [
+        {
+          "text": "这一结果说明干预组完成率为 68.4%。",
+          "start": 14,
+          "end": 34,
+          "addressed": true
+        }
+      ],
+      "edits": [
+        {
+          "rule": "adjacent_restatement",
+          "category": "repetition",
+          "before": "这一结果说明干预组完成率为 68.4%。",
+          "after": ""
+        }
+      ],
+      "guard": "ok",
+      "fidelity": {
+        "ok": true,
+        "violations": [],
+        "categories": {
+          "number": {
+            "original": {
+              "68.4%": 2
+            },
+            "revised": {
+              "68.4%": 1
+            },
+            "missing": [],
+            "added": []
+          },
+          "citation": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "negation": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "hedge": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "booster": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "status": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "direction": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "term": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          }
+        }
+      }
+    },
+    {
+      "target_id": "E03",
+      "paragraph_index": 4,
+      "unit": "paragraph",
+      "label_found": true,
+      "label_source": "docx_labels",
+      "language": "en",
+      "original_text": "The framework was tested on 120 students, providing valuable insights for instructors.",
+      "revised_text": "The framework was tested on 120 students.",
+      "paragraph_original": "The framework was tested on 120 students, providing valuable insights for instructors.",
+      "paragraph_revised": "The framework was tested on 120 students.",
+      "chars_before": 75,
+      "chars_after": 35,
+      "status": "rewritten",
+      "all_highlights_addressed": true,
+      "highlights": [
+        {
+          "text": "providing valuable insights for instructors",
+          "start": 42,
+          "end": 85,
+          "addressed": true
+        }
+      ],
+      "edits": [
+        {
+          "rule": "empty_insight_tail",
+          "category": "empty_promotion",
+          "before": ", providing valuable insights for instructors",
+          "after": ""
+        }
+      ],
+      "guard": "ok",
+      "fidelity": {
+        "ok": true,
+        "violations": [],
+        "categories": {
+          "number": {
+            "original": {
+              "120": 1
+            },
+            "revised": {
+              "120": 1
+            },
+            "missing": [],
+            "added": []
+          },
+          "citation": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "negation": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "hedge": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "booster": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "status": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "direction": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "term": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          }
+        }
+      }
+    },
+    {
+      "target_id": "E04",
+      "paragraph_index": 5,
+      "unit": "paragraph",
+      "label_found": true,
+      "label_source": "docx_labels",
+      "language": "zh",
+      "original_text": "众所周知，自适应反馈（AF）能够提升完成率，具有重要的理论意义和广阔的应用前景。",
+      "revised_text": "自适应反馈（AF）能提升完成率。",
+      "paragraph_original": "众所周知，自适应反馈（AF）能够提升完成率，具有重要的理论意义和广阔的应用前景。",
+      "paragraph_revised": "自适应反馈（AF）能提升完成率。",
+      "chars_before": 40,
+      "chars_after": 16,
+      "status": "rewritten",
+      "all_highlights_addressed": true,
+      "highlights": [
+        {
+          "text": "自适应反馈（AF）",
+          "start": 5,
+          "end": 14,
+          "addressed": true
+        },
+        {
+          "text": "具有重要的理论意义和广阔的应用前景",
+          "start": 22,
+          "end": 39,
+          "addressed": true
+        }
+      ],
+      "edits": [
+        {
+          "rule": "cn_wordy:能够",
+          "category": "wordiness",
+          "before": "能够",
+          "after": "能"
+        },
+        {
+          "rule": "cn_discourse_filler",
+          "category": "filler",
+          "before": "众所周知，",
+          "after": ""
+        },
+        {
+          "rule": "empty_value",
+          "category": "empty_promotion",
+          "before": "，具有重要的理论意义和广阔的应用前景",
+          "after": ""
+        }
+      ],
+      "guard": "ok",
+      "fidelity": {
+        "ok": true,
+        "violations": [],
+        "categories": {
+          "number": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "citation": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "negation": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "hedge": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "booster": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "status": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "direction": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "term": {
+            "original": {
+              "af": 1
+            },
+            "revised": {
+              "af": 1
+            },
+            "missing": [],
+            "added": []
+          }
+        }
+      }
+    },
+    {
+      "target_id": "E05",
+      "paragraph_index": 6,
+      "unit": "paragraph",
+      "label_found": true,
+      "label_source": "docx_labels",
+      "language": "zh",
+      "original_text": "综上所述，样本量有限，结论仍需进一步验证。",
+      "revised_text": "综上所述，样本量有限，结论仍需进一步验证。",
+      "paragraph_original": "综上所述，样本量有限，结论仍需进一步验证。",
+      "paragraph_revised": "综上所述，样本量有限，结论仍需进一步验证。",
+      "chars_before": 21,
+      "chars_after": 21,
+      "status": "kept_original",
+      "all_highlights_addressed": false,
+      "highlights": [
+        {
+          "text": "综上所述",
+          "start": 0,
+          "end": 4,
+          "addressed": false
+        }
+      ],
+      "edits": [],
+      "guard": "locked_by_config",
+      "fidelity": {
+        "ok": true,
+        "violations": [],
+        "categories": {
+          "number": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "citation": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "negation": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "hedge": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "booster": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "status": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "direction": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "term": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          }
+        }
+      }
+    }
+  ]
+}
