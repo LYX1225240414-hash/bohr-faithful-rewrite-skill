@@ -1,0 +1,15 @@
+{
+  "case_id": "E02",
+  "task": "科研写作｜保真改写：AI 特征如何改得更好",
+  "output_contract": {
+    "required_fields": [
+      "case_id",
+      "result",
+      "evidence",
+      "status",
+      "uncertainties"
+    ]
+  },
+  "doc_markup": "doc_markup.txt",
+  "note": "E02 公开样例为自编合成材料，演示删/整/压/落四式改写与 rewrite_config.json（锁定 E05、保留术语）。"
+}
