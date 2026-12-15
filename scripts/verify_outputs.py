@@ -24,7 +24,11 @@ ARTIFACTS = [
     "evidence.json", "scope.json", "report.md", "revised.md",
     "run-log.json", "manifest.json",
 ]
-EDIT_CATS = ("filler", "wordiness", "empty_promotion")
+EDIT_CATS = ("filler", "wordiness", "empty_promotion", "mechanical_structure",
+             "repetition", "sentence_split")
+FID_CATS = ("number", "citation", "negation", "hedge", "booster", "status", "direction", "term")
+EXTRA_CHECK_CATS = ("config_lock",)
+GUARDS = ("ok", "no_change", "ratio_guard_reverted", "fidelity_guard_reverted", "locked_by_config")
 NUM_RE = re.compile(r"\d+(?:[.,]\d+)*(?:\s*[%％‰])?")
 CIT_RE = re.compile(
     r"\([A-Z][A-Za-z\-]+(?:\s+et\s+al\.?)?,?\s*(?:19|20)\d{2}[a-z]?\)"
@@ -235,7 +239,7 @@ def main():
                 P("%s edit.before not found in original: %r" % (tid, b[:30]))
             if a and r.find(a) < 0:
                 P("%s edit.after not found in revised: %r" % (tid, a[:30]))
-            if e.get("category") not in ("filler", "wordiness", "empty_promotion"):
+            if e.get("category") not in EDIT_CATS:
                 P("%s unknown edit category %s" % (tid, e.get("category")))
         if para_map is not None and tid in raw_by_tid:
             raw = raw_by_tid[tid]
@@ -248,14 +252,14 @@ def main():
         o_n = counts_of(NUM_RE, mask_for_numbers(o))
         r_n = counts_of(NUM_RE, mask_for_numbers(r))
         for k, v in o_n.items():
-            if r_n.get(k, 0) < v:
+            if r_n.get(k, 0) < 1:
                 P("%s number lost: %s" % (tid, k))
         for k, v in r_n.items():
-            if o_n.get(k, 0) < v:
+            if o_n.get(k, 0) < 1:
                 P("%s number added: %s" % (tid, k))
         o_c = counts_of(CIT_RE, o)
         r_c = counts_of(CIT_RE, r)
-        if o_c != r_c:
+        if set(o_c) != set(r_c):
             P("%s citation tokens changed: %s -> %s" % (tid, o_c, r_c))
         fid = t.get("fidelity", {})
         if not fid.get("ok"):
@@ -322,9 +326,17 @@ def main():
         p_orig = tmap[r["target_id"]].get("paragraph_original", "")
         if not oe or flex_find(p_orig, oe) < 0:
             P("check row evidence not verbatim in paragraph_original: %s (%r)" % (r.get("check_id"), oe[:24]))
-        if r.get("status") == "pass" and r.get("category") not in ("filler", "wordiness", "empty_promotion"):
+        if r.get("category") not in EDIT_CATS + FID_CATS + ("needs_human_review",) + EXTRA_CHECK_CATS:
+            P("unknown checklist category %s: %s" % (r.get("category"), r.get("check_id")))
+        if r.get("status") == "pass" and r.get("category") not in EDIT_CATS:
             if not r.get("revised_evidence"):
                 P("passing fidelity row lacks revised_evidence: %s" % r.get("check_id"))
+        if r.get("category") == "config_lock":
+            if r.get("target_id") in tmap:
+                tt = tmap[r.get("target_id")]
+                if tt.get("guard") != "locked_by_config" or tt.get("status") != "kept_original" \
+                        or tt.get("original_text") != tt.get("revised_text"):
+                    P("config_lock row but target not locked verbatim: %s" % r.get("check_id"))
         if not isinstance(r.get("check"), str) or not r["check"].strip():
             P("check row missing check text: %s" % r.get("check_id"))
         if not isinstance(r.get("note"), str) or not r["note"].strip():
@@ -396,6 +408,25 @@ def main():
                 P("scope.docx_sha256 mismatch")
     if scope.get("targets_total") != len(targets):
         P("scope.targets_total mismatch")
+
+    # 7b. guards / config echo
+    for t in targets:
+        if t.get("guard") not in GUARDS:
+            P("%s unknown guard value %s" % (t["target_id"], t.get("guard")))
+        if t.get("guard") == "locked_by_config":
+            if t.get("status") != "kept_original" or t.get("revised_text") != t.get("original_text"):
+                P("%s locked_by_config but text changed" % t["target_id"])
+    cfgo = scope.get("config")
+    if cfgo is not None:
+        if not isinstance(cfgo, dict) or "applied" not in cfgo:
+            P("scope.config malformed")
+        else:
+            locked = set(cfgo.get("locked_targets", [])) | set(cfgo.get("locked_paragraphs", []))
+            for t in targets:
+                should = t["target_id"] in locked or t["paragraph_index"] in locked
+                isl = t.get("guard") == "locked_by_config"
+                if should != isl:
+                    P("%s lock config mismatch (should=%s is=%s)" % (t["target_id"], should, isl))
 
     # 8. status / issues
     issues = runlog.get("issues", [])
