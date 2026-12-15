@@ -1,0 +1,52 @@
+{
+  "case_id": "P01",
+  "schema_version": "1.0",
+  "file_count": 9,
+  "files": [
+    {
+      "name": "result.json",
+      "sha256": "353690c4c72a2d8f7051ae5b4a0735beeb5ac3f9e33ab77df00f0965906cf79d",
+      "bytes": 34673
+    },
+    {
+      "name": "rewrites.json",
+      "sha256": "b432d12fbe67efb623037e64f7aecdf5bc6a8eac1ef7a9988df9797284b4e297",
+      "bytes": 24071
+    },
+    {
+      "name": "checklist.json",
+      "sha256": "493d3efd691a11893daa26835a93fd6e971da237bb332205d947df6f59276992",
+      "bytes": 8160
+    },
+    {
+      "name": "protected.json",
+      "sha256": "f46a035fad1189a48c723dabd02060997aa842bfe9a82fbc12765235afd8f554",
+      "bytes": 6662
+    },
+    {
+      "name": "evidence.json",
+      "sha256": "c14ae8dcae656b6e57ac611dcacafafdcee8996737f2d1f897c49165217720c0",
+      "bytes": 9552
+    },
+    {
+      "name": "scope.json",
+      "sha256": "eb405c87b8c6c8f30d7a9486ec3c8bb41a435323269ff75201b613258f9c8adc",
+      "bytes": 1118
+    },
+    {
+      "name": "report.md",
+      "sha256": "17acc99ac0def48b94eec72831d745c4d979b7189516e15e0d1baf66c1dd29e1",
+      "bytes": 6657
+    },
+    {
+      "name": "revised.md",
+      "sha256": "526bfd0bf9b9f83be116ee1a0369d1597dab7ecff4809cfa464b5271b9c3e74a",
+      "bytes": 1311
+    },
+    {
+      "name": "run-log.json",
+      "sha256": "129fc8ae81432ac68e4f19ce65b4d37e8efdf4234c905aaf1a179a4e6965e6e5",
+      "bytes": 3230
+    }
+  ]
+}
