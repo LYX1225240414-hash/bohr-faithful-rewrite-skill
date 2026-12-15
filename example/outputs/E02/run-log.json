@@ -1,0 +1,144 @@
+{
+  "case_id": "E02",
+  "schema_version": "1.0",
+  "tool": "run_case.py",
+  "status": "ok",
+  "exit_code": 0,
+  "python": "3.13",
+  "network": false,
+  "clock": false,
+  "random": false,
+  "inputs": [
+    {
+      "role": "input_file",
+      "name": "E02_公开样例.docx",
+      "sha256": "ddb49c69e124febb2094f5e79ea554a6a8765b1f49bb4e87eb39350256333086"
+    },
+    {
+      "role": "input_file",
+      "name": "doc_markup.txt",
+      "sha256": "ceab5ddf632a82c9ebafc74ee7e9e5e575ea35e92488f46b52126f223dd65207"
+    },
+    {
+      "role": "input_file",
+      "name": "input.json",
+      "sha256": "5acd95db90dae9ddf73900e6d1c3e6e45d1d563f41b6011dec285f8362906c67"
+    },
+    {
+      "role": "input_file",
+      "name": "rewrite_config.json",
+      "sha256": "6b139a673eb8a9731dd165dd5dd9ae456e6a904903f131d4cd60a5eaa6666fe8"
+    }
+  ],
+  "steps": [
+    {
+      "step": "discover",
+      "inputs": 4,
+      "docx": "E02_公开样例.docx"
+    },
+    {
+      "step": "load_config",
+      "applied": true,
+      "locked": 1
+    },
+    {
+      "step": "extract_docx",
+      "paragraphs": 7,
+      "highlights": 8
+    },
+    {
+      "step": "detect_targets",
+      "label_source": "docx_labels",
+      "targets": 5
+    },
+    {
+      "step": "rewrite",
+      "rewritten": 4,
+      "kept": 1,
+      "edits": 8
+    },
+    {
+      "step": "fidelity_check",
+      "protected_tokens": 5,
+      "violations": 0
+    },
+    {
+      "step": "build_checklist",
+      "items": 13,
+      "needs_review": 0
+    },
+    {
+      "step": "evidence_anchor",
+      "rows": 13,
+      "dangling": 0
+    },
+    {
+      "step": "assemble",
+      "status": "ok"
+    },
+    {
+      "step": "manifest",
+      "files": 10
+    }
+  ],
+  "counts": {
+    "targets_total": 5,
+    "targets_rewritten": 4,
+    "targets_kept": 1,
+    "edits_total": 8,
+    "check_items": 13,
+    "checks_pass": 13,
+    "checks_needs_review": 0,
+    "evidence_rows": 13,
+    "evidence_verified": 13,
+    "evidence_dangling": 0,
+    "protected_tokens": 5,
+    "paragraphs_total": 7,
+    "highlights_total": 8,
+    "issues": 0,
+    "artifacts": 10
+  },
+  "issues": [],
+  "artifacts": [
+    {
+      "name": "result.json",
+      "sha256": "cc46ca7c8f3adf09a40e6680c83583717218449c95f82249d4b25ab659f8597e",
+      "bytes": 21605
+    },
+    {
+      "name": "rewrites.json",
+      "sha256": "bd66625ee6e8f0c7615132eedf5bfc396f1d4e26e03cece3a11402d945ec930e",
+      "bytes": 13091
+    },
+    {
+      "name": "checklist.json",
+      "sha256": "0fb3583ca813ee5c4b525d83e1b6432efe64ddaa0d8bf4218cb9ca10442ec637",
+      "bytes": 5062
+    },
+    {
+      "name": "protected.json",
+      "sha256": "f94962db35a5eb05ce61d50f61f2a28d6d91da19cb3781c159f070e4ac9116f6",
+      "bytes": 2964
+    },
+    {
+      "name": "evidence.json",
+      "sha256": "56ddc1ba2175eb1693730408c555bbcb241fa0eacaa1c2590500a1cb49548842",
+      "bytes": 5956
+    },
+    {
+      "name": "scope.json",
+      "sha256": "d5e4f2250e63288fc760b95483695c927bd10012ad034d22ad600556799a72d9",
+      "bytes": 1494
+    },
+    {
+      "name": "report.md",
+      "sha256": "deaa7e626de43933d288d034811c7f7aa42623c58243d87d88506ae62a20f65e",
+      "bytes": 4498
+    },
+    {
+      "name": "revised.md",
+      "sha256": "e00d6a337a202ce4724bbe76a025d92a931ba66e636a54faf47ebffb06e4e742",
+      "bytes": 509
+    }
+  ]
+}
