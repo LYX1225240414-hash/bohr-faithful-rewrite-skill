@@ -130,7 +130,7 @@ description: 科研写作保真改写：从含编号/黄色高亮的 .docx 原�
 | `uncertainties` | string[] | `issue:<code>:<target_id或case>`、`needs_review:<check_id>:<category>`，并固定含“机械校验只确认字段完整、编号覆盖、证据逐字回源与受保护词项守恒，不替代人工语义判断。” |
 | `deliverables` | object | 十个产物名 → 文件名（同名） |
 | `counts` | object | `targets_total`、`targets_rewritten`、`targets_kept`、`edits_total`、`check_items`、`checks_pass`、`checks_needs_review`、`evidence_rows`、`evidence_verified`、`evidence_dangling`、`protected_tokens`、`paragraphs_total`、`highlights_total`、`issues`、`artifacts`(=10) |
-| `inputs` | object | `{input_dir_label, input_file_count, docx, docx_sha256, paragraphs_total, highlights_total, label_source, contract_source}` |
+| `inputs` | object | `{input_file_count, docx, docx_sha256, paragraphs_total, highlights_total, label_source, contract_source}`（不含输入目录名，换目录重跑逐字节一致） |
 | `reproducibility` | object | `{schema_version:"1.0", pipeline:[9 步], deterministic:true, clock:false, network:false, random:false}` |
 | `outputs` | object | 输入 JSON 声明 `output_contract` 时按字段名填（顶层优先，其次 `result.result` 内字段，未识别填 `null`）；未声明为 `{}` |
 | `contract_fields` | string[] | 本次实际填充的声明字段名 |
@@ -189,7 +189,7 @@ description: 科研写作保真改写：从含编号/黄色高亮的 .docx 原�
 ## 十一、换案例复用
 
 - 换题不改脚本：固定案例的 E01—E08 只需在原稿中以文本编号或黄色高亮出现；编号位置、段落数量、中英文比例、是否有公开案例（P01 为 9 处）都由同一入口自动识别。
-- 只给 `.docx` 与 `case.json` 时可运行：`python3 scripts/run_case.py --input /input --out /app/output`；不同运行器输入目录名不同只影响 `inputs.input_dir_label`，不影响产物字段。
+- 只给 `.docx` 与 `case.json` 时可运行：`python3 scripts/run_case.py --input /input --out /app/output`；输入目录名不进入任何产物，换目录重跑逐字节一致，产物字段不变。
 - 每个案例输出到各自目录（如 `/app/output/C01`、`/app/output/C02`）；重复运行覆盖同目录，逐字节一致。
 - 增加新规则只需在 `rewrite.py` 的常量表追加精确短语（保持只删不增、等义更短）；`textscan.py` 的遮蔽表同步加入被删短语，避免套式词被计入受保护词项；`verify_outputs.py` 无需改动。
 - 语言/体裁/锁定范围变化不改变十件产物字段；中文与英文规则在同一入口内按各自模式生效，混合段落可同时命中。
