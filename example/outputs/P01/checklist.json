@@ -1,0 +1,265 @@
+{
+  "case_id": "P01",
+  "count": 22,
+  "summary": {
+    "items": 22,
+    "pass": 22,
+    "needs_review": 0,
+    "categories": [
+      "booster",
+      "citation",
+      "direction",
+      "empty_promotion",
+      "filler",
+      "hedge",
+      "number",
+      "status",
+      "term",
+      "wordiness"
+    ]
+  },
+  "rows": [
+    {
+      "check_id": "E01-01",
+      "target_id": "E01",
+      "paragraph_index": 2,
+      "category": "filler",
+      "check": "删除句首无信息套式/元话语",
+      "original_evidence": "众所周知",
+      "revised_evidence": "",
+      "status": "pass",
+      "note": "众所周知 → (删除)"
+    },
+    {
+      "check_id": "E01-02",
+      "target_id": "E01",
+      "paragraph_index": 2,
+      "category": "number",
+      "check": "原文全部数值与百分号逐字保留",
+      "original_evidence": "2023",
+      "revised_evidence": "2023",
+      "status": "pass",
+      "note": "原文 {\"2023\": 1}；改稿 {\"2023\": 1}"
+    },
+    {
+      "check_id": "E01-03",
+      "target_id": "E01",
+      "paragraph_index": 2,
+      "category": "citation",
+      "check": "原文引文标记逐字保留且未新增",
+      "original_evidence": "（李华，2023）",
+      "revised_evidence": "（李华，2023）",
+      "status": "pass",
+      "note": "原文 {\"（李华，2023）\": 1}；改稿 {\"（李华，2023）\": 1}"
+    },
+    {
+      "check_id": "E01-04",
+      "target_id": "E01",
+      "paragraph_index": 2,
+      "category": "booster",
+      "check": "原文强调语保留（论断力度不放大）",
+      "original_evidence": "关键",
+      "revised_evidence": "关键",
+      "status": "pass",
+      "note": "原文 {\"关键\": 1}；改稿 {\"关键\": 1}"
+    },
+    {
+      "check_id": "E02-01",
+      "target_id": "E02",
+      "paragraph_index": 3,
+      "category": "filler",
+      "check": "删除句首无信息套式/元话语",
+      "original_evidence": "值得注意的是",
+      "revised_evidence": "",
+      "status": "pass",
+      "note": "值得注意的是 → (删除)"
+    },
+    {
+      "check_id": "E02-02",
+      "target_id": "E02",
+      "paragraph_index": 3,
+      "category": "number",
+      "check": "原文全部数值与百分号逐字保留",
+      "original_evidence": "4",
+      "revised_evidence": "4",
+      "status": "pass",
+      "note": "原文 {\"12\": 1, \"4\": 1, \"6\": 1}；改稿 {\"12\": 1, \"4\": 1, \"6\": 1}"
+    },
+    {
+      "check_id": "E03-01",
+      "target_id": "E03",
+      "paragraph_index": 4,
+      "category": "empty_promotion",
+      "check": "删除空泛拔高（意义/前景）附加语",
+      "original_evidence": "，具有重要的理论意义和广阔的应用前景",
+      "revised_evidence": "",
+      "status": "pass",
+      "note": "，具有重要的理论意义和广阔的应用前景 → (删除)"
+    },
+    {
+      "check_id": "E03-02",
+      "target_id": "E03",
+      "paragraph_index": 4,
+      "category": "number",
+      "check": "原文全部数值与百分号逐字保留",
+      "original_evidence": "128",
+      "revised_evidence": "128",
+      "status": "pass",
+      "note": "原文 {\"12\": 1, \"128\": 1, \"131\": 1}；改稿 {\"12\": 1, \"128\": 1, \"131\": 1}"
+    },
+    {
+      "check_id": "E04-01",
+      "target_id": "E04",
+      "paragraph_index": 5,
+      "category": "filler",
+      "check": "删除句首无信息套式/元话语",
+      "original_evidence": "综上所述",
+      "revised_evidence": "",
+      "status": "pass",
+      "note": "综上所述 → (删除)"
+    },
+    {
+      "check_id": "E04-02",
+      "target_id": "E04",
+      "paragraph_index": 5,
+      "category": "hedge",
+      "check": "原文限定/证据强度词保留（不抬高也不削弱语气）",
+      "original_evidence": "可能",
+      "revised_evidence": "可能",
+      "status": "pass",
+      "note": "原文 {\"假设\": 1, \"可能\": 1}；改稿 {\"假设\": 1, \"可能\": 1}"
+    },
+    {
+      "check_id": "E04-03",
+      "target_id": "E04",
+      "paragraph_index": 5,
+      "category": "term",
+      "check": "原文大写缩写与引号术语保留",
+      "original_evidence": "SDT",
+      "revised_evidence": "SDT",
+      "status": "pass",
+      "note": "原文 {\"sdt\": 1}；改稿 {\"sdt\": 1}"
+    },
+    {
+      "check_id": "E05-01",
+      "target_id": "E05",
+      "paragraph_index": 6,
+      "category": "wordiness",
+      "check": "冗长短语替换为等义简洁表达",
+      "original_evidence": "a total of ",
+      "revised_evidence": "",
+      "status": "pass",
+      "note": "a total of  → (删除)"
+    },
+    {
+      "check_id": "E05-02",
+      "target_id": "E05",
+      "paragraph_index": 6,
+      "category": "number",
+      "check": "原文全部数值与百分号逐字保留",
+      "original_evidence": "60",
+      "revised_evidence": "60",
+      "status": "pass",
+      "note": "原文 {\"0.87\": 1, \"60\": 1}；改稿 {\"0.87\": 1, \"60\": 1}"
+    },
+    {
+      "check_id": "E05-03",
+      "target_id": "E05",
+      "paragraph_index": 6,
+      "category": "status",
+      "check": "原文研究状态/计划/示例类措辞保留",
+      "original_evidence": "预实验",
+      "revised_evidence": "预实验",
+      "status": "pass",
+      "note": "原文 {\"预实验\": 1}；改稿 {\"预实验\": 1}"
+    },
+    {
+      "check_id": "E06-01",
+      "target_id": "E06",
+      "paragraph_index": 7,
+      "category": "wordiness",
+      "check": "冗长短语替换为等义简洁表达",
+      "original_evidence": "in order to",
+      "revised_evidence": "to",
+      "status": "pass",
+      "note": "in order to → to"
+    },
+    {
+      "check_id": "E06-02",
+      "target_id": "E06",
+      "paragraph_index": 7,
+      "category": "direction",
+      "check": "原文比较方向词保留",
+      "original_evidence": "reduce",
+      "revised_evidence": "reduce",
+      "status": "pass",
+      "note": "原文 {\"reduce\": 1}；改稿 {\"reduce\": 1}"
+    },
+    {
+      "check_id": "E07-01",
+      "target_id": "E07",
+      "paragraph_index": 8,
+      "category": "filler",
+      "check": "删除句首无信息套式/元话语",
+      "original_evidence": "It is worth noting that",
+      "revised_evidence": "",
+      "status": "pass",
+      "note": "It is worth noting that → (删除)"
+    },
+    {
+      "check_id": "E07-02",
+      "target_id": "E07",
+      "paragraph_index": 8,
+      "category": "number",
+      "check": "原文全部数值与百分号逐字保留",
+      "original_evidence": "2.31",
+      "revised_evidence": "2.31",
+      "status": "pass",
+      "note": "原文 {\"0.02\": 1, \"2.31\": 1}；改稿 {\"0.02\": 1, \"2.31\": 1}"
+    },
+    {
+      "check_id": "E07-03",
+      "target_id": "E07",
+      "paragraph_index": 8,
+      "category": "booster",
+      "check": "原文强调语保留（论断力度不放大）",
+      "original_evidence": "first",
+      "revised_evidence": "first",
+      "status": "pass",
+      "note": "原文 {\"first\": 1}；改稿 {\"first\": 1}"
+    },
+    {
+      "check_id": "E08-01",
+      "target_id": "E08",
+      "paragraph_index": 9,
+      "category": "empty_promotion",
+      "check": "删除空泛拔高（意义/前景）附加语",
+      "original_evidence": "，具有广阔的应用前景",
+      "revised_evidence": "",
+      "status": "pass",
+      "note": "，具有广阔的应用前景 → (删除)"
+    },
+    {
+      "check_id": "E08-02",
+      "target_id": "E08",
+      "paragraph_index": 9,
+      "category": "number",
+      "check": "原文全部数值与百分号逐字保留",
+      "original_evidence": "68.4%",
+      "revised_evidence": "68.4%",
+      "status": "pass",
+      "note": "原文 {\"0.03\": 1, \"59.2%\": 1, \"68.4%\": 1}；改稿 {\"0.03\": 1, \"59.2%\": 1, \"68.4%\": 1}"
+    },
+    {
+      "check_id": "E09-01",
+      "target_id": "E09",
+      "paragraph_index": 10,
+      "category": "empty_promotion",
+      "check": "删除空泛拔高（意义/前景）附加语",
+      "original_evidence": ", which is of great significance",
+      "revised_evidence": "",
+      "status": "pass",
+      "note": ", which is of great significance → (删除)"
+    }
+  ]
+}
