@@ -1,0 +1,44 @@
+{
+  "case_id": "P01",
+  "docx": "P01_公开开发案例.docx",
+  "docx_sha256": "7f24ea439ab23abe804a37f83cb5a6cc140ec5a32a3c72c1ee9b1dc61560770d",
+  "paragraphs_total": 11,
+  "highlights_total": 9,
+  "targets_total": 9,
+  "label_source": "docx_labels",
+  "target_paragraphs": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "paragraphs_out_of_scope": 2,
+  "scope_rule": "只处理编号/高亮定位的目标段落；未编号段落逐字不改；不改写范围外内容。",
+  "inputs": [
+    {
+      "name": "P01_公开开发案例.docx",
+      "bytes": 2024,
+      "sha256": "7f24ea439ab23abe804a37f83cb5a6cc140ec5a32a3c72c1ee9b1dc61560770d"
+    },
+    {
+      "name": "doc_markup.txt",
+      "bytes": 1455,
+      "sha256": "489f3d9700dfc037b84b28caf257c59fb37ed0018651d6ca6204f2b55e7476f3"
+    },
+    {
+      "name": "input.json",
+      "bytes": 409,
+      "sha256": "958c2f160f0fd7f47fdae3c07b4e014437cb478fbcc2c7eb66942ca7ebeb3c53"
+    },
+    {
+      "name": "scope.md",
+      "bytes": 648,
+      "sha256": "6d48763e997a566543029045a853dcbfe432b9a2962f1ca9ad4aab2ee1b2d380"
+    }
+  ]
+}
