@@ -1,0 +1,269 @@
+{
+  "case_id": "E02",
+  "count": 13,
+  "dangling": 0,
+  "rows": [
+    {
+      "check_id": "E01-01",
+      "target_id": "E01",
+      "category": "mechanical_structure",
+      "quote": "First,",
+      "paragraph_index": 2,
+      "start": 4,
+      "end": 10,
+      "verified": true
+    },
+    {
+      "check_id": "E01-02",
+      "target_id": "E01",
+      "category": "mechanical_structure",
+      "quote": ". Second,",
+      "paragraph_index": 2,
+      "start": 48,
+      "end": 57,
+      "verified": true
+    },
+    {
+      "check_id": "E01-03",
+      "target_id": "E01",
+      "category": "mechanical_structure",
+      "quote": ". Finally,",
+      "paragraph_index": 2,
+      "start": 92,
+      "end": 102,
+      "verified": true
+    },
+    {
+      "check_id": "E01-04",
+      "target_id": "E01",
+      "category": "number",
+      "quote": "48",
+      "paragraph_index": 2,
+      "start": 31,
+      "end": 33,
+      "verified": true
+    },
+    {
+      "check_id": "E02-01",
+      "target_id": "E02",
+      "category": "repetition",
+      "quote": "这一结果说明干预组完成率为 68.4%。",
+      "paragraph_index": 3,
+      "start": 18,
+      "end": 38,
+      "verified": true
+    },
+    {
+      "check_id": "E02-02",
+      "target_id": "E02",
+      "category": "number",
+      "quote": "68.4%",
+      "paragraph_index": 3,
+      "start": 12,
+      "end": 17,
+      "verified": true
+    },
+    {
+      "check_id": "E03-01",
+      "target_id": "E03",
+      "category": "empty_promotion",
+      "quote": ", providing valuable insights for instructors",
+      "paragraph_index": 4,
+      "start": 44,
+      "end": 89,
+      "verified": true
+    },
+    {
+      "check_id": "E03-02",
+      "target_id": "E03",
+      "category": "number",
+      "quote": "120",
+      "paragraph_index": 4,
+      "start": 32,
+      "end": 35,
+      "verified": true
+    },
+    {
+      "check_id": "E04-01",
+      "target_id": "E04",
+      "category": "wordiness",
+      "quote": "能够",
+      "paragraph_index": 5,
+      "start": 18,
+      "end": 20,
+      "verified": true
+    },
+    {
+      "check_id": "E04-02",
+      "target_id": "E04",
+      "category": "filler",
+      "quote": "众所周知，",
+      "paragraph_index": 5,
+      "start": 4,
+      "end": 9,
+      "verified": true
+    },
+    {
+      "check_id": "E04-03",
+      "target_id": "E04",
+      "category": "empty_promotion",
+      "quote": "，具有重要的理论意义和广阔的应用前景",
+      "paragraph_index": 5,
+      "start": 25,
+      "end": 43,
+      "verified": true
+    },
+    {
+      "check_id": "E04-04",
+      "target_id": "E04",
+      "category": "term",
+      "quote": "AF",
+      "paragraph_index": 5,
+      "start": 15,
+      "end": 17,
+      "verified": true
+    },
+    {
+      "check_id": "E05-01",
+      "target_id": "E05",
+      "category": "config_lock",
+      "quote": "综上所述，样本量有限，结论仍需进",
+      "paragraph_index": 6,
+      "start": 4,
+      "end": 20,
+      "verified": true
+    }
+  ],
+  "anchors": [
+    {
+      "check_id": "E01-01",
+      "target_id": "E01",
+      "category": "mechanical_structure",
+      "quote": "First,",
+      "paragraph_index": 2,
+      "start": 4,
+      "end": 10,
+      "verified": true
+    },
+    {
+      "check_id": "E01-02",
+      "target_id": "E01",
+      "category": "mechanical_structure",
+      "quote": ". Second,",
+      "paragraph_index": 2,
+      "start": 48,
+      "end": 57,
+      "verified": true
+    },
+    {
+      "check_id": "E01-03",
+      "target_id": "E01",
+      "category": "mechanical_structure",
+      "quote": ". Finally,",
+      "paragraph_index": 2,
+      "start": 92,
+      "end": 102,
+      "verified": true
+    },
+    {
+      "check_id": "E01-04",
+      "target_id": "E01",
+      "category": "number",
+      "quote": "48",
+      "paragraph_index": 2,
+      "start": 31,
+      "end": 33,
+      "verified": true
+    },
+    {
+      "check_id": "E02-01",
+      "target_id": "E02",
+      "category": "repetition",
+      "quote": "这一结果说明干预组完成率为 68.4%。",
+      "paragraph_index": 3,
+      "start": 18,
+      "end": 38,
+      "verified": true
+    },
+    {
+      "check_id": "E02-02",
+      "target_id": "E02",
+      "category": "number",
+      "quote": "68.4%",
+      "paragraph_index": 3,
+      "start": 12,
+      "end": 17,
+      "verified": true
+    },
+    {
+      "check_id": "E03-01",
+      "target_id": "E03",
+      "category": "empty_promotion",
+      "quote": ", providing valuable insights for instructors",
+      "paragraph_index": 4,
+      "start": 44,
+      "end": 89,
+      "verified": true
+    },
+    {
+      "check_id": "E03-02",
+      "target_id": "E03",
+      "category": "number",
+      "quote": "120",
+      "paragraph_index": 4,
+      "start": 32,
+      "end": 35,
+      "verified": true
+    },
+    {
+      "check_id": "E04-01",
+      "target_id": "E04",
+      "category": "wordiness",
+      "quote": "能够",
+      "paragraph_index": 5,
+      "start": 18,
+      "end": 20,
+      "verified": true
+    },
+    {
+      "check_id": "E04-02",
+      "target_id": "E04",
+      "category": "filler",
+      "quote": "众所周知，",
+      "paragraph_index": 5,
+      "start": 4,
+      "end": 9,
+      "verified": true
+    },
+    {
+      "check_id": "E04-03",
+      "target_id": "E04",
+      "category": "empty_promotion",
+      "quote": "，具有重要的理论意义和广阔的应用前景",
+      "paragraph_index": 5,
+      "start": 25,
+      "end": 43,
+      "verified": true
+    },
+    {
+      "check_id": "E04-04",
+      "target_id": "E04",
+      "category": "term",
+      "quote": "AF",
+      "paragraph_index": 5,
+      "start": 15,
+      "end": 17,
+      "verified": true
+    },
+    {
+      "check_id": "E05-01",
+      "target_id": "E05",
+      "category": "config_lock",
+      "quote": "综上所述，样本量有限，结论仍需进",
+      "paragraph_index": 6,
+      "start": 4,
+      "end": 20,
+      "verified": true
+    }
+  ]
+}
