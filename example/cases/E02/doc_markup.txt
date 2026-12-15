@@ -1,0 +1,7 @@
+在线课程干预方案：英文摘要与中文小结
+E01 ⟦First,⟧ the pilot recruited 48 undergraduates. ⟦Second,⟧ each student completed two surveys. ⟦Finally,⟧ the logs were coded for dropout.
+E02 干预组完成率为 68.4%。⟦这一结果说明干预组完成率为 68.4%。⟧
+E03 The framework was tested on 120 students, ⟦providing valuable insights for instructors⟧.
+E04 众所周知，⟦自适应反馈（AF）⟧能够提升完成率，⟦具有重要的理论意义和广阔的应用前景⟧。
+E05 ⟦综上所述⟧，样本量有限，结论仍需进一步验证。
+未编号段落：本案例为公开自编合成材料，仅用于演示受控改写四式与配置项，不计成绩。
