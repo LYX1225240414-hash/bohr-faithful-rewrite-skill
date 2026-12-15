@@ -1,9 +1,9 @@
 {
   "case_id": "P01",
-  "count": 22,
+  "count": 21,
   "summary": {
-    "items": 22,
-    "pass": 22,
+    "items": 21,
+    "pass": 21,
     "needs_review": 0,
     "categories": [
       "booster",
@@ -25,10 +25,10 @@
       "paragraph_index": 2,
       "category": "filler",
       "check": "删除句首无信息套式/元话语",
-      "original_evidence": "众所周知",
+      "original_evidence": "众所周知，",
       "revised_evidence": "",
       "status": "pass",
-      "note": "众所周知 → (删除)"
+      "note": "众所周知， → (删除)"
     },
     {
       "check_id": "E01-02",
@@ -69,10 +69,10 @@
       "paragraph_index": 3,
       "category": "filler",
       "check": "删除句首无信息套式/元话语",
-      "original_evidence": "值得注意的是",
+      "original_evidence": "值得注意的是，",
       "revised_evidence": "",
       "status": "pass",
-      "note": "值得注意的是 → (删除)"
+      "note": "值得注意的是， → (删除)"
     },
     {
       "check_id": "E02-02",
@@ -90,7 +90,7 @@
       "target_id": "E03",
       "paragraph_index": 4,
       "category": "empty_promotion",
-      "check": "删除空泛拔高（意义/前景）附加语",
+      "check": "删除空泛拔高/抽象表态（意义/前景/未来参考）附加语",
       "original_evidence": "，具有重要的理论意义和广阔的应用前景",
       "revised_evidence": "",
       "status": "pass",
@@ -113,10 +113,10 @@
       "paragraph_index": 5,
       "category": "filler",
       "check": "删除句首无信息套式/元话语",
-      "original_evidence": "综上所述",
-      "revised_evidence": "",
+      "original_evidence": "，综上所述，",
+      "revised_evidence": "，",
       "status": "pass",
-      "note": "综上所述 → (删除)"
+      "note": "，综上所述， → ，"
     },
     {
       "check_id": "E04-02",
@@ -201,10 +201,10 @@
       "paragraph_index": 8,
       "category": "filler",
       "check": "删除句首无信息套式/元话语",
-      "original_evidence": "It is worth noting that",
+      "original_evidence": "It is worth noting that ",
       "revised_evidence": "",
       "status": "pass",
-      "note": "It is worth noting that → (删除)"
+      "note": "It is worth noting that  → (删除)"
     },
     {
       "check_id": "E07-02",
@@ -218,22 +218,11 @@
       "note": "原文 {\"0.02\": 1, \"2.31\": 1}；改稿 {\"0.02\": 1, \"2.31\": 1}"
     },
     {
-      "check_id": "E07-03",
-      "target_id": "E07",
-      "paragraph_index": 8,
-      "category": "booster",
-      "check": "原文强调语保留（论断力度不放大）",
-      "original_evidence": "first",
-      "revised_evidence": "first",
-      "status": "pass",
-      "note": "原文 {\"first\": 1}；改稿 {\"first\": 1}"
-    },
-    {
       "check_id": "E08-01",
       "target_id": "E08",
       "paragraph_index": 9,
       "category": "empty_promotion",
-      "check": "删除空泛拔高（意义/前景）附加语",
+      "check": "删除空泛拔高/抽象表态（意义/前景/未来参考）附加语",
       "original_evidence": "，具有广阔的应用前景",
       "revised_evidence": "",
       "status": "pass",
@@ -255,7 +244,7 @@
       "target_id": "E09",
       "paragraph_index": 10,
       "category": "empty_promotion",
-      "check": "删除空泛拔高（意义/前景）附加语",
+      "check": "删除空泛拔高/抽象表态（意义/前景/未来参考）附加语",
       "original_evidence": ", which is of great significance",
       "revised_evidence": "",
       "status": "pass",
