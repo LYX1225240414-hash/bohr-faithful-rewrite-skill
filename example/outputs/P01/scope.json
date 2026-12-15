@@ -19,6 +19,17 @@
   ],
   "paragraphs_out_of_scope": 2,
   "scope_rule": "只处理编号/高亮定位的目标段落；未编号段落逐字不改；不改写范围外内容。",
+  "config": {
+    "applied": false,
+    "file": null,
+    "language": "auto",
+    "genre": "auto",
+    "locked_targets": [],
+    "locked_paragraphs": [],
+    "preserve_terms": [],
+    "author_preferences": {},
+    "ignored_keys": []
+  },
   "inputs": [
     {
       "name": "P01_公开开发案例.docx",
