@@ -31,6 +31,25 @@ FILLER_MASK = [
     "has the ability to", "have the ability to", "is able to", "are able to",
     "make a contribution to", "made a contribution to", "as a matter of fact",
     "in the event that", "a total of",
+    # v1.1.0 additions: new fillers, wordy phrases and mechanical ordinals that
+    # rewrite.py may delete (masked so their chars are never counted as
+    # protected tokens, e.g. "First" -> booster "first", "不可否认" -> "不").
+    "毫无疑问", "不可否认", "需要明确的是", "值得关注的是", "总体而言",
+    "一般而言", "进一步而言", "具体而言", "换句话说", "换言之", "也就是说",
+    "由此可见", "从某种意义上说", "从某种意义上讲", "就目前而言",
+    "Importantly", "Crucially", "Essentially", "Basically", "In fact",
+    "In essence", "In brief", "In short", "In a nutshell", "All in all",
+    "By and large", "To conclude", "To summarize", "Briefly",
+    "It is widely known that", "It is generally believed that", "It can be seen that",
+    "It is often said that", "It goes without saying that",
+    "prior to", "subsequent to", "in the absence of", "with the exception of",
+    "in the context of", "an increasing number of", "for the reason that",
+    "in the vicinity of", "the fact that",
+    "首先", "其次", "再次", "最后", "第一", "第二", "第三", "第四", "第五",
+    "其一", "其二", "其三", "一是", "二是", "三是",
+    "Firstly", "Secondly", "Thirdly", "Fourthly", "Lastly", "Finally",
+    "First", "Second", "Third", "Fourth",
+    "目的是", "原因是",
 ]
 
 
@@ -141,11 +160,18 @@ def counter(values):
     return out
 
 
+# Every protected token type must survive at least once in the revision (a
+# repeated restatement may be compressed away while the kept sentence still
+# carries the same number/citation/hedge/booster/status/direction/term).
+# number / citation / negation are strict on additions (nothing new may appear).
+STRICT_CATS = ("number", "citation", "negation")
+
+
 def compare_category(original, revised, category):
     before = counter(find_tokens(original, category, masked=True))
     after = counter(find_tokens(revised, category, masked=True))
-    missing = sorted(k for k in before if after.get(k, 0) < before[k])
-    added = sorted(k for k in after if before.get(k, 0) < after[k])
+    missing = sorted(k for k in before if after.get(k, 0) == 0)
+    added = sorted(k for k in after if before.get(k, 0) == 0)
     return {
         "category": category,
         "original": before,
@@ -165,7 +191,7 @@ def fidelity_report(original, revised):
         r = report[c]
         if r["missing"]:
             bad.append("%s_missing" % c)
-        if c in ("number", "citation", "negation") and r["added"]:
+        if c in STRICT_CATS and r["added"]:
             bad.append("%s_added" % c)
     return {"categories": report, "violations": bad, "ok": not bad}
 
