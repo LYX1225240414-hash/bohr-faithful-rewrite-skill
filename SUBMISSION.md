@@ -20,7 +20,7 @@
 
 ## 好效果
 
-以下均为本地实际运行结果（Python 3.13 标准库环境，本机无 pandas/numpy 等第三方库）：
+以下均为本地实际运行结果（Python 3.13 纯标准库环境，本机未安装第三方科学计算库）：
 
 - **P01 公开开发样例**（自编教育学期刊稿，11 段、9 处黄色高亮 = E01—E09）：`run_case.py` 输出 `status=ok`、9/9 目标改写、9 条删减操作、22 条保真核对全部 `pass`、22 条证据全部 `verified=true`、`dangling=0`；`verify_outputs.py --docx` 输出 `problems: 0`；单次约 0.24 秒；同一输入连续两次运行十件产物 md5 逐字节一致，且与随包 `example/outputs/P01/` 完全一致。改例：E01「众所周知，形成性反馈是……（李华，2023）。」→「形成性反馈是……（李华，2023）。」；E03 删去「，具有重要的理论意义和广阔的应用前景」；E07「It is worth noting that the effect…」→「The effect…」；数值、引文、否定、限定词逐项核对保留。
 - **边界样例**（不随包，本地运行）：E02 英文 8 个高亮段落（无 E 标记 → 走 `highlight_order` 回退），7 段改写、1 段高亮无安全规则命中 → `status=kept_original`、核对表追加 `needs_human_review`、`status=partial`、退出 4、十件产物齐全、`verify_outputs.py` 为 `problems: 0`；E03 仅 JSON 给出 E01 映射、无标记无高亮 → 经 `input_json` 命中并改写；E04 标记独占一段 → 指向下一段；E05 缺原稿、E06 坏 JSON 且无目标 → `status=failed`、十件仍落盘、`problems: 0`；E07 单行单高亮 → `status=ok`。
