@@ -77,6 +77,63 @@ def find_docx(input_dir, rels):
     return (preferred[0] if preferred else cands[0])
 
 
+CONFIG_NAMES = ("rewrite_config.json", "rewrite-config.json")
+CONFIG_KEYS = ("language", "genre", "locked_targets", "locked_paragraphs",
+               "preserve_terms", "author_preferences")
+
+
+def load_config(parsed, rels):
+    """Read optional rewrite_config.json; return (effective_cfg, issue_code|None)."""
+    cfg_rel = None
+    for rel in rels:
+        if os.path.basename(rel).lower() in CONFIG_NAMES:
+            cfg_rel = rel
+            break
+    empty = {"applied": False, "file": None, "language": "auto", "genre": "auto",
+             "locked_targets": [], "locked_paragraphs": [], "preserve_terms": [],
+             "author_preferences": {}, "ignored_keys": []}
+    if cfg_rel is None:
+        return empty, None
+    obj = None
+    for rel, o in parsed:
+        if rel == cfg_rel:
+            obj = o
+            break
+    if not isinstance(obj, dict) or "__parse_error__" in obj:
+        empty["file"] = cfg_rel
+        return empty, "config_unreadable"
+    out = dict(empty)
+    out["applied"] = True
+    out["file"] = cfg_rel
+    lang = obj.get("language", "auto")
+    out["language"] = lang if lang in ("auto", "zh", "en") else "auto"
+    genre = obj.get("genre", "auto")
+    out["genre"] = genre if isinstance(genre, str) and genre else "auto"
+    lt = obj.get("locked_targets", [])
+    if isinstance(lt, list):
+        out["locked_targets"] = sorted({x for x in lt if isinstance(x, str)})
+    lp = obj.get("locked_paragraphs", [])
+    if isinstance(lp, list):
+        out["locked_paragraphs"] = sorted({x for x in lp if isinstance(x, int) and not isinstance(x, bool)})
+    pt = obj.get("preserve_terms", [])
+    if isinstance(pt, list):
+        out["preserve_terms"] = [x for x in pt if isinstance(x, str) and x]
+    ap = obj.get("author_preferences", {})
+    eff = {}
+    if isinstance(ap, dict):
+        if "max_trim_ratio" in ap:
+            try:
+                eff["max_trim_ratio"] = round(min(0.9, max(0.3, float(ap["max_trim_ratio"]))), 4)
+            except Exception:
+                eff["max_trim_ratio"] = 0.30
+        for k in ("allow_ordinals", "allow_split"):
+            if k in ap:
+                eff[k] = bool(ap[k])
+    out["author_preferences"] = eff
+    out["ignored_keys"] = sorted(k for k in obj if k not in CONFIG_KEYS)
+    return out, None
+
+
 def load_json_files(input_dir, rels):
     parsed = []
     for rel in rels:
@@ -415,9 +472,19 @@ def locate_in_raw(raw, frag):
     return None
 
 
-def process_target(t, raw_lookup):
+def process_target(t, cfg=None):
+    cfg = cfg or {}
     original = t["original_text"]
-    revised, ops, meta = rewrite.rewrite_text(original)
+    locked = (t["target_id"] in cfg.get("locked_targets", [])
+              or t["paragraph_index"] in cfg.get("locked_paragraphs", []))
+    rcfg = {"language": cfg.get("language", "auto"),
+            "preserve_terms": cfg.get("preserve_terms", [])}
+    rcfg.update(cfg.get("author_preferences", {}))
+    if locked:
+        revised, ops = original, []
+        meta = {"guard": "locked_by_config", "fallback": False, "rule_count": 0, "ratio": 1.0}
+    else:
+        revised, ops, meta = rewrite.rewrite_text(original, config=rcfg)
     fid = textscan.fidelity_report(original, revised)
     if not fid["ok"]:
         # deterministic engine must never violate fidelity; revert if it does
@@ -426,10 +493,13 @@ def process_target(t, raw_lookup):
                 "ratio": 1.0, "violations": fid["violations"]}
         fid = textscan.fidelity_report(original, revised)
     addressed_flags = []
+    kept_terms = {textscan.squash(x) for x in cfg.get("preserve_terms", []) if isinstance(x, str) and x}
     for h in t["highlights"]:
         hs = textscan.squash(h["text"])
         ok = bool(hs) and any(hs in textscan.squash(op["before"]) or textscan.squash(op["before"]) in hs
                               for op in ops if textscan.squash(op["before"]))
+        if not ok and hs and hs in kept_terms:
+            ok = True  # preserve_terms 配置：高亮术语按配置逐字保留，视为已处理
         addressed_flags.append({"text": h["text"], "start": h["start"], "end": h["end"], "addressed": ok})
     if t["highlights"]:
         all_addressed = all(f["addressed"] for f in addressed_flags)
@@ -491,7 +561,10 @@ CATEGORY_CHECK = {
 CATEGORY_EDIT = {
     "filler": "删除句首无信息套式/元话语",
     "wordiness": "冗长短语替换为等义简洁表达",
-    "empty_promotion": "删除空泛拔高（意义/前景）附加语",
+    "empty_promotion": "删除空泛拔高/抽象表态（意义/前景/未来参考）附加语",
+    "mechanical_structure": "删除句首机械枚举标记（同段 >=2 个才启用）",
+    "repetition": "删除与前句近重复的复述句（保真词项仍保留）",
+    "sentence_split": "长句在分号处拆分为两句",
 }
 
 
@@ -514,6 +587,15 @@ def build_checks(rec, raw_text):
             "note": note,
             "_anchor": anchor_frag if anchor_frag is not None else orig_ev,
         })
+
+    if rec.get("guard") == "locked_by_config":
+        probe = rec["original_text"][:16]
+        if probe not in raw_text:
+            probe = raw_text.strip()[:16]
+        add("config_lock", "按 rewrite_config 锁定目标，原文逐字保留", probe,
+            probe if probe in rec["revised_text"] else rec["revised_text"][:16], "pass",
+            "locked_targets/locked_paragraphs 命中，未执行改写")
+        return rows
 
     for op in rec["edits"]:
         before = op["before"].strip()
@@ -630,7 +712,8 @@ def build_report(case_id, records, check_rows, ev_rows, dangling, counts, status
     lines.append("## 边界与方法说明")
     lines.append("")
     lines.append("- 仅处理 Word 中编号/高亮定位的目标段落；未编号段落逐字不动。")
-    lines.append("- 改写仅做删除无信息套式/空泛拔高与等义简洁化；不新增事实、数据、引文或结论。")
+    lines.append("- 改写仅做四类受控操作（删套式/整机械枚举/压冗长与近重复/落空泛表态）；不新增事实、数据、引文或结论。")
+    lines.append("- 如输入提供 rewrite_config.json，按其 language / genre / locked_targets / locked_paragraphs / preserve_terms / author_preferences 执行；锁定目标逐字保留并记 config_lock。")
     lines.append("- 保真核对表逐项列出原文数值、引文、否定、限定、状态、方向、术语在改稿中的保留情况。")
     lines.append("- 机械校验只确认字段完整、编号覆盖、证据逐字回源与受保护词项守恒，不替代人工语义判断。")
     lines.append("")
@@ -675,6 +758,9 @@ def main():
     label_source = "none"
     targets = []
     records = []
+    cfg = {"applied": False, "file": None, "language": "auto", "genre": "auto",
+           "locked_targets": [], "locked_paragraphs": [], "preserve_terms": [],
+           "author_preferences": {}, "ignored_keys": []}
 
     if not os.path.isdir(args.input):
         issues.append({"code": "fatal_input_dir_missing", "target_id": None,
@@ -687,6 +773,10 @@ def main():
             if isinstance(obj, dict) and "__parse_error__" in obj:
                 issues.append({"code": "input_json_unreadable", "target_id": None,
                                "detail": "%s: %s" % (rel, obj["__parse_error__"][:120])})
+        cfg, cfg_issue = load_config(parsed, rels)
+        if cfg_issue:
+            issues.append({"code": cfg_issue, "target_id": None,
+                           "detail": "rewrite_config.json unreadable; defaults used"})
         case_id, _cid_rel = find_case_id(parsed, docx_rel)
         if docx_rel is None:
             issues.append({"code": "fatal_no_docx", "target_id": None,
@@ -719,12 +809,12 @@ def main():
                             issues.append({"code": "empty_target_text", "target_id": t["target_id"],
                                            "detail": "target paragraph has no text after label removal"})
                             continue
-                        records.append(process_target(t, None))
+                        records.append(process_target(t, cfg))
                     for rec in records:
                         if not rec["fidelity"]["ok"]:
                             issues.append({"code": "fidelity_violation", "target_id": rec["target_id"],
                                            "detail": ",".join(rec["fidelity"]["violations"])})
-                        if rec["guard"] not in ("ok", "no_change"):
+                        if rec["guard"] not in ("ok", "no_change", "locked_by_config"):
                             issues.append({"code": "rewrite_guard_" + str(rec["guard"]), "target_id": rec["target_id"],
                                            "detail": "rewrite reverted by safety guard"})
                     ids = [r["target_id"] for r in records]
@@ -822,6 +912,17 @@ def main():
         "target_paragraphs": sorted({r["paragraph_index"] for r in records}),
         "paragraphs_out_of_scope": (doc["paragraph_count"] - len({r["paragraph_index"] for r in records})) if doc else 0,
         "scope_rule": "只处理编号/高亮定位的目标段落；未编号段落逐字不改；不改写范围外内容。",
+        "config": {
+            "applied": bool(cfg.get("applied")),
+            "file": cfg.get("file"),
+            "language": cfg.get("language", "auto"),
+            "genre": cfg.get("genre", "auto"),
+            "locked_targets": cfg.get("locked_targets", []),
+            "locked_paragraphs": cfg.get("locked_paragraphs", []),
+            "preserve_terms": cfg.get("preserve_terms", []),
+            "author_preferences": cfg.get("author_preferences", {}),
+            "ignored_keys": cfg.get("ignored_keys", []),
+        },
         "inputs": inputs_meta,
     }
 
@@ -914,6 +1015,8 @@ def main():
             "highlights_total": counts["highlights_total"],
             "label_source": label_source,
             "contract_source": contract_source,
+            "config_file": cfg.get("file"),
+            "config_applied": bool(cfg.get("applied")),
         },
         "reproducibility": {
             "schema_version": SCHEMA_VERSION,
@@ -965,6 +1068,8 @@ def main():
         "inputs": [{"role": "input_file", "name": m["name"], "sha256": m["sha256"]} for m in inputs_meta],
         "steps": [
             {"step": "discover", "inputs": len(rels), "docx": docx_rel},
+            {"step": "load_config", "applied": bool(cfg.get("applied")),
+             "locked": len(cfg.get("locked_targets", [])) + len(cfg.get("locked_paragraphs", []))},
             {"step": "extract_docx", "paragraphs": counts["paragraphs_total"], "highlights": counts["highlights_total"]},
             {"step": "detect_targets", "label_source": label_source, "targets": counts["targets_total"]},
             {"step": "rewrite", "rewritten": counts["targets_rewritten"], "kept": counts["targets_kept"],
