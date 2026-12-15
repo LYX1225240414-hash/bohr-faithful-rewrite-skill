@@ -1,0 +1,860 @@
+{
+  "case_id": "P01",
+  "policy": "faithful_rewrite_preserve_facts",
+  "count": 9,
+  "targets": [
+    {
+      "target_id": "E01",
+      "paragraph_index": 2,
+      "unit": "paragraph",
+      "label_found": true,
+      "label_source": "docx_labels",
+      "language": "zh",
+      "original_text": "众所周知，形成性反馈是影响在线学习坚持性的关键因素之一（李华，2023）。",
+      "revised_text": "形成性反馈是影响在线学习坚持性的关键因素之一（李华，2023）。",
+      "paragraph_original": "众所周知，形成性反馈是影响在线学习坚持性的关键因素之一（李华，2023）。",
+      "paragraph_revised": "形成性反馈是影响在线学习坚持性的关键因素之一（李华，2023）。",
+      "chars_before": 37,
+      "chars_after": 32,
+      "status": "rewritten",
+      "all_highlights_addressed": true,
+      "highlights": [
+        {
+          "text": "众所周知",
+          "start": 0,
+          "end": 4,
+          "addressed": true
+        }
+      ],
+      "edits": [
+        {
+          "rule": "cn_discourse_filler",
+          "category": "filler",
+          "before": "众所周知",
+          "after": ""
+        }
+      ],
+      "guard": "ok",
+      "fidelity": {
+        "ok": true,
+        "violations": [],
+        "categories": {
+          "number": {
+            "original": {
+              "2023": 1
+            },
+            "revised": {
+              "2023": 1
+            },
+            "missing": [],
+            "added": []
+          },
+          "citation": {
+            "original": {
+              "（李华，2023）": 1
+            },
+            "revised": {
+              "（李华，2023）": 1
+            },
+            "missing": [],
+            "added": []
+          },
+          "negation": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "hedge": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "booster": {
+            "original": {
+              "关键": 1
+            },
+            "revised": {
+              "关键": 1
+            },
+            "missing": [],
+            "added": []
+          },
+          "status": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "direction": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "term": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          }
+        }
+      }
+    },
+    {
+      "target_id": "E02",
+      "paragraph_index": 3,
+      "unit": "paragraph",
+      "label_found": true,
+      "label_source": "docx_labels",
+      "language": "zh",
+      "original_text": "值得注意的是，现有研究多基于 4—6 周的短期课程，对 12 周以上周期的证据仍有限。",
+      "revised_text": "现有研究多基于 4—6 周的短期课程，对 12 周以上周期的证据仍有限。",
+      "paragraph_original": "值得注意的是，现有研究多基于 4—6 周的短期课程，对 12 周以上周期的证据仍有限。",
+      "paragraph_revised": "现有研究多基于 4—6 周的短期课程，对 12 周以上周期的证据仍有限。",
+      "chars_before": 39,
+      "chars_after": 32,
+      "status": "rewritten",
+      "all_highlights_addressed": true,
+      "highlights": [
+        {
+          "text": "值得注意的是",
+          "start": 0,
+          "end": 6,
+          "addressed": true
+        }
+      ],
+      "edits": [
+        {
+          "rule": "cn_discourse_filler",
+          "category": "filler",
+          "before": "值得注意的是",
+          "after": ""
+        }
+      ],
+      "guard": "ok",
+      "fidelity": {
+        "ok": true,
+        "violations": [],
+        "categories": {
+          "number": {
+            "original": {
+              "4": 1,
+              "6": 1,
+              "12": 1
+            },
+            "revised": {
+              "4": 1,
+              "6": 1,
+              "12": 1
+            },
+            "missing": [],
+            "added": []
+          },
+          "citation": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "negation": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "hedge": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "booster": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "status": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "direction": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "term": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          }
+        }
+      }
+    },
+    {
+      "target_id": "E03",
+      "paragraph_index": 4,
+      "unit": "paragraph",
+      "label_found": true,
+      "label_source": "docx_labels",
+      "language": "zh",
+      "original_text": "本研究采用准实验设计，比较自适应反馈组（n=128）与固定反馈组（n=131）在 12 周内的课程完成率，具有重要的理论意义和广阔的应用前景。",
+      "revised_text": "本研究采用准实验设计，比较自适应反馈组（n=128）与固定反馈组（n=131）在 12 周内的课程完成率。",
+      "paragraph_original": "本研究采用准实验设计，比较自适应反馈组（n=128）与固定反馈组（n=131）在 12 周内的课程完成率，具有重要的理论意义和广阔的应用前景。",
+      "paragraph_revised": "本研究采用准实验设计，比较自适应反馈组（n=128）与固定反馈组（n=131）在 12 周内的课程完成率。",
+      "chars_before": 69,
+      "chars_after": 51,
+      "status": "rewritten",
+      "all_highlights_addressed": true,
+      "highlights": [
+        {
+          "text": "具有重要的理论意义和广阔的应用前景",
+          "start": 53,
+          "end": 70,
+          "addressed": true
+        }
+      ],
+      "edits": [
+        {
+          "rule": "empty_significance",
+          "category": "empty_promotion",
+          "before": "，具有重要的理论意义和广阔的应用前景",
+          "after": ""
+        }
+      ],
+      "guard": "ok",
+      "fidelity": {
+        "ok": true,
+        "violations": [],
+        "categories": {
+          "number": {
+            "original": {
+              "128": 1,
+              "131": 1,
+              "12": 1
+            },
+            "revised": {
+              "128": 1,
+              "131": 1,
+              "12": 1
+            },
+            "missing": [],
+            "added": []
+          },
+          "citation": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "negation": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "hedge": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "booster": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "status": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "direction": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "term": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          }
+        }
+      }
+    },
+    {
+      "target_id": "E04",
+      "paragraph_index": 5,
+      "unit": "paragraph",
+      "label_found": true,
+      "label_source": "docx_labels",
+      "language": "zh",
+      "original_text": "自我决定理论（SDT）认为，自主性支持可能通过提升学习动机间接影响坚持性，综上所述，本研究据此提出两条竞争性假设。",
+      "revised_text": "自我决定理论（SDT）认为，自主性支持可能通过提升学习动机间接影响坚持性，本研究据此提出两条竞争性假设。",
+      "paragraph_original": "自我决定理论（SDT）认为，自主性支持可能通过提升学习动机间接影响坚持性，综上所述，本研究据此提出两条竞争性假设。",
+      "paragraph_revised": "自我决定理论（SDT）认为，自主性支持可能通过提升学习动机间接影响坚持性，本研究据此提出两条竞争性假设。",
+      "chars_before": 57,
+      "chars_after": 52,
+      "status": "rewritten",
+      "all_highlights_addressed": true,
+      "highlights": [
+        {
+          "text": "综上所述",
+          "start": 37,
+          "end": 41,
+          "addressed": true
+        }
+      ],
+      "edits": [
+        {
+          "rule": "cn_discourse_filler",
+          "category": "filler",
+          "before": "综上所述",
+          "after": ""
+        }
+      ],
+      "guard": "ok",
+      "fidelity": {
+        "ok": true,
+        "violations": [],
+        "categories": {
+          "number": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "citation": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "negation": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "hedge": {
+            "original": {
+              "可能": 1,
+              "假设": 1
+            },
+            "revised": {
+              "可能": 1,
+              "假设": 1
+            },
+            "missing": [],
+            "added": []
+          },
+          "booster": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "status": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "direction": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "term": {
+            "original": {
+              "sdt": 1
+            },
+            "revised": {
+              "sdt": 1
+            },
+            "missing": [],
+            "added": []
+          }
+        }
+      }
+    },
+    {
+      "target_id": "E05",
+      "paragraph_index": 6,
+      "unit": "paragraph",
+      "label_found": true,
+      "label_source": "docx_labels",
+      "language": "zh",
+      "original_text": "预实验共招募 a total of 60 名大二学生，完成两次问卷测量；问卷的内部一致性系数为 0.87。",
+      "revised_text": "预实验共招募 60 名大二学生，完成两次问卷测量；问卷的内部一致性系数为 0.87。",
+      "paragraph_original": "预实验共招募 a total of 60 名大二学生，完成两次问卷测量；问卷的内部一致性系数为 0.87。",
+      "paragraph_revised": "预实验共招募 60 名大二学生，完成两次问卷测量；问卷的内部一致性系数为 0.87。",
+      "chars_before": 47,
+      "chars_after": 39,
+      "status": "rewritten",
+      "all_highlights_addressed": true,
+      "highlights": [
+        {
+          "text": "a total of 60",
+          "start": 7,
+          "end": 20,
+          "addressed": true
+        }
+      ],
+      "edits": [
+        {
+          "rule": "en_wordy:a total of (?=\\d)",
+          "category": "wordiness",
+          "before": "a total of ",
+          "after": ""
+        }
+      ],
+      "guard": "ok",
+      "fidelity": {
+        "ok": true,
+        "violations": [],
+        "categories": {
+          "number": {
+            "original": {
+              "60": 1,
+              "0.87": 1
+            },
+            "revised": {
+              "60": 1,
+              "0.87": 1
+            },
+            "missing": [],
+            "added": []
+          },
+          "citation": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "negation": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "hedge": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "booster": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "status": {
+            "original": {
+              "预实验": 1
+            },
+            "revised": {
+              "预实验": 1
+            },
+            "missing": [],
+            "added": []
+          },
+          "direction": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "term": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          }
+        }
+      }
+    },
+    {
+      "target_id": "E06",
+      "paragraph_index": 7,
+      "unit": "paragraph",
+      "label_found": true,
+      "label_source": "docx_labels",
+      "language": "en",
+      "original_text": "In the online phase, in order to reduce dropout, the platform sent three reminders per week and logged completion time.",
+      "revised_text": "In the online phase, to reduce dropout, the platform sent three reminders per week and logged completion time.",
+      "paragraph_original": "In the online phase, in order to reduce dropout, the platform sent three reminders per week and logged completion time.",
+      "paragraph_revised": "In the online phase, to reduce dropout, the platform sent three reminders per week and logged completion time.",
+      "chars_before": 100,
+      "chars_after": 93,
+      "status": "rewritten",
+      "all_highlights_addressed": true,
+      "highlights": [
+        {
+          "text": "in order to",
+          "start": 21,
+          "end": 32,
+          "addressed": true
+        }
+      ],
+      "edits": [
+        {
+          "rule": "en_wordy:in order to",
+          "category": "wordiness",
+          "before": "in order to",
+          "after": "to"
+        }
+      ],
+      "guard": "ok",
+      "fidelity": {
+        "ok": true,
+        "violations": [],
+        "categories": {
+          "number": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "citation": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "negation": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "hedge": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "booster": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "status": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "direction": {
+            "original": {
+              "reduce": 1
+            },
+            "revised": {
+              "reduce": 1
+            },
+            "missing": [],
+            "added": []
+          },
+          "term": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          }
+        }
+      }
+    },
+    {
+      "target_id": "E07",
+      "paragraph_index": 8,
+      "unit": "paragraph",
+      "label_found": true,
+      "label_source": "docx_labels",
+      "language": "en",
+      "original_text": "It is worth noting that the effect of adaptive feedback was stronger for first-generation students (z = 2.31, p = 0.02).",
+      "revised_text": "The effect of adaptive feedback was stronger for first-generation students (z = 2.31, p = 0.02).",
+      "paragraph_original": "It is worth noting that the effect of adaptive feedback was stronger for first-generation students (z = 2.31, p = 0.02).",
+      "paragraph_revised": "The effect of adaptive feedback was stronger for first-generation students (z = 2.31, p = 0.02).",
+      "chars_before": 100,
+      "chars_after": 81,
+      "status": "rewritten",
+      "all_highlights_addressed": true,
+      "highlights": [
+        {
+          "text": "It is worth noting that",
+          "start": 0,
+          "end": 23,
+          "addressed": true
+        }
+      ],
+      "edits": [
+        {
+          "rule": "en_that_clause",
+          "category": "filler",
+          "before": "It is worth noting that",
+          "after": ""
+        }
+      ],
+      "guard": "ok",
+      "fidelity": {
+        "ok": true,
+        "violations": [],
+        "categories": {
+          "number": {
+            "original": {
+              "2.31": 1,
+              "0.02": 1
+            },
+            "revised": {
+              "2.31": 1,
+              "0.02": 1
+            },
+            "missing": [],
+            "added": []
+          },
+          "citation": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "negation": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "hedge": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "booster": {
+            "original": {
+              "first": 1
+            },
+            "revised": {
+              "first": 1
+            },
+            "missing": [],
+            "added": []
+          },
+          "status": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "direction": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "term": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          }
+        }
+      }
+    },
+    {
+      "target_id": "E08",
+      "paragraph_index": 9,
+      "unit": "paragraph",
+      "label_found": true,
+      "label_source": "docx_labels",
+      "language": "zh",
+      "original_text": "实验组与对照组的完成率分别为 68.4% 与 59.2%，差异具有统计学意义（p = 0.03），具有广阔的应用前景。",
+      "revised_text": "实验组与对照组的完成率分别为 68.4% 与 59.2%，差异具有统计学意义（p = 0.03）。",
+      "paragraph_original": "实验组与对照组的完成率分别为 68.4% 与 59.2%，差异具有统计学意义（p = 0.03），具有广阔的应用前景。",
+      "paragraph_revised": "实验组与对照组的完成率分别为 68.4% 与 59.2%，差异具有统计学意义（p = 0.03）。",
+      "chars_before": 54,
+      "chars_after": 44,
+      "status": "rewritten",
+      "all_highlights_addressed": true,
+      "highlights": [
+        {
+          "text": "具有广阔的应用前景",
+          "start": 49,
+          "end": 58,
+          "addressed": true
+        }
+      ],
+      "edits": [
+        {
+          "rule": "empty_significance",
+          "category": "empty_promotion",
+          "before": "，具有广阔的应用前景",
+          "after": ""
+        }
+      ],
+      "guard": "ok",
+      "fidelity": {
+        "ok": true,
+        "violations": [],
+        "categories": {
+          "number": {
+            "original": {
+              "68.4%": 1,
+              "59.2%": 1,
+              "0.03": 1
+            },
+            "revised": {
+              "68.4%": 1,
+              "59.2%": 1,
+              "0.03": 1
+            },
+            "missing": [],
+            "added": []
+          },
+          "citation": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "negation": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "hedge": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "booster": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "status": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "direction": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "term": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          }
+        }
+      }
+    },
+    {
+      "target_id": "E09",
+      "paragraph_index": 10,
+      "unit": "paragraph",
+      "label_found": true,
+      "label_source": "docx_labels",
+      "language": "en",
+      "original_text": "This framework offers a practical reference for course tutors, which is of great significance.",
+      "revised_text": "This framework offers a practical reference for course tutors.",
+      "paragraph_original": "This framework offers a practical reference for course tutors, which is of great significance.",
+      "paragraph_revised": "This framework offers a practical reference for course tutors.",
+      "chars_before": 81,
+      "chars_after": 54,
+      "status": "rewritten",
+      "all_highlights_addressed": true,
+      "highlights": [
+        {
+          "text": "which is of great significance",
+          "start": 63,
+          "end": 93,
+          "addressed": true
+        }
+      ],
+      "edits": [
+        {
+          "rule": "empty_significance",
+          "category": "empty_promotion",
+          "before": ", which is of great significance",
+          "after": ""
+        }
+      ],
+      "guard": "ok",
+      "fidelity": {
+        "ok": true,
+        "violations": [],
+        "categories": {
+          "number": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "citation": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "negation": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "hedge": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "booster": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "status": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "direction": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          },
+          "term": {
+            "original": {},
+            "revised": {},
+            "missing": [],
+            "added": []
+          }
+        }
+      }
+    }
+  ]
+}
