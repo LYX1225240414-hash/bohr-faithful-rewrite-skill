@@ -97,8 +97,8 @@
   "artifacts": [
     {
       "name": "result.json",
-      "sha256": "353690c4c72a2d8f7051ae5b4a0735beeb5ac3f9e33ab77df00f0965906cf79d",
-      "bytes": 34673
+      "sha256": "4bb7f75e6ef2ec45329ea397d7135d8899bbc6d0b00bd374b0e48f9e7c2e98a4",
+      "bytes": 34640
     },
     {
       "name": "rewrites.json",
