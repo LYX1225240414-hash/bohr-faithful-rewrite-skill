@@ -138,6 +138,7 @@ description: 科研写作保真改写：从含编号/黄色高亮的 .docx 原�
 ## 八、`run-log.json`、`manifest.json`、`report.md`、`revised.md`
 
 - `run-log.json`：`{case_id, schema_version, tool:"run_case.py", status, exit_code(0 ok / 4 partial|failed), python:"主.次", network:false, clock:false, random:false, inputs:[{role:"input_file",name,sha256}], steps:[discover,extract_docx,detect_targets,rewrite,fidelity_check,build_checklist,evidence_anchor,assemble,manifest], counts, issues:[{code,target_id,detail}], artifacts:[除 run-log 与 manifest 外八件 {name,sha256,bytes}]}`；不含时间戳与绝对路径。
+- `scope.json`：`{case_id, docx, docx_sha256, paragraphs_total, highlights_total, targets_total, label_source, target_paragraphs:[段落号升序], paragraphs_out_of_scope, scope_rule, inputs:[{name,bytes,sha256}]}`；`target_paragraphs` = 去重后的目标段落号，`paragraphs_out_of_scope = paragraphs_total - len(target_paragraphs)`，`inputs` 为 `--input` 下逐文件哈希（按相对路径排序）。
 - `manifest.json`：`{case_id, schema_version, file_count:9, files:[除 manifest 外九件 {name,sha256,bytes}]}`。
 - `report.md` 固定行：标题 `# 保真改写报告（case_id=…）`；`- 目标总数：N（已改写 a / 保留原文 b）`；`- 编辑操作：E 条`；`- 保真核对项：M 条（通过 P / 待复核 R）`；`- 证据锚点：X 条（已验证 V，悬空 D）`；`- 校验问题：I 条`；`- 状态：…`；表 `| 编号 | 段落 | 单位 | 状态 | 字数 原→改 | 改动摘要 | 保真通过/总 |` 每目标一行；`## 逐段替换稿（可直接粘贴）` 每目标 `### E01｜段落 P2｜状态` + `原文：…` + `改稿：…`；`## 保真核对表` 表头 `| 核对编号 | 目标 | 类别 | 核对项 | 原文依据 | 改稿依据 | 状态 |` 每核对项一行；`## 边界与方法说明`。单元格内 `|` 转义为 `\|`、换行替为空格。**主响应可直接用这份表与替换稿作答。**
 - `revised.md`：`# 逐段替换稿（case_id=…）`，每目标 `## E01（段落 P2｜rewritten）` + 空行 + `paragraph_revised` + 空行。
