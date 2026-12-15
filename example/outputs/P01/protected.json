@@ -255,13 +255,7 @@
         "citation": [],
         "negation": [],
         "hedge": [],
-        "booster": [
-          {
-            "text": "first",
-            "start": 73,
-            "end": 78
-          }
-        ],
+        "booster": [],
         "status": [],
         "direction": [],
         "term": []
@@ -271,7 +265,7 @@
         "citation": 0,
         "negation": 0,
         "hedge": 0,
-        "booster": 1,
+        "booster": 0,
         "status": 0,
         "direction": 0,
         "term": 0
