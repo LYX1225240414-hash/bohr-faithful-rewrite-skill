@@ -1,0 +1,11 @@
+自适应反馈对大学生在线学习坚持性的影响：一项准实验研究
+E01 ⟦众所周知⟧，形成性反馈是影响在线学习坚持性的关键因素之一（李华，2023）。
+E02 ⟦值得注意的是⟧，现有研究多基于 4—6 周的短期课程，对 12 周以上周期的证据仍有限。
+E03 本研究采用准实验设计，比较自适应反馈组（n=128）与固定反馈组（n=131）在 12 周内的课程完成率，⟦具有重要的理论意义和广阔的应用前景⟧。
+E04 自我决定理论（SDT）认为，自主性支持可能通过提升学习动机间接影响坚持性，⟦综上所述⟧，本研究据此提出两条竞争性假设。
+E05 预实验共招募 ⟦a total of 60⟧ 名大二学生，完成两次问卷测量；问卷的内部一致性系数为 0.87。
+E06 In the online phase, ⟦in order to⟧ reduce dropout, the platform sent three reminders per week and logged completion time.
+E07 ⟦It is worth noting that⟧ the effect of adaptive feedback was stronger for first-generation students (z = 2.31, p = 0.02).
+E08 实验组与对照组的完成率分别为 68.4% 与 59.2%，差异具有统计学意义（p = 0.03），⟦具有广阔的应用前景⟧。
+E09 This framework offers a practical reference for course tutors, ⟦which is of great significance⟧.
+上述结果仅来自一所高校的在线课程，未编号的总结段落保持原样，不在本次编辑范围内。
