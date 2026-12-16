@@ -27,6 +27,11 @@ CN_FILLERS = (
     "值得关注的是", "综上所述", "总而言之", "总的来说", "简而言之", "概括而言",
     "总体而言", "一般而言", "进一步而言", "具体而言", "换句话说", "换言之",
     "也就是说", "由此可见", "从某种意义上说", "从某种意义上讲", "就目前而言",
+    # v1.2.0: high-precision meta-discourse openers (deleted with trailing punctuation)
+    "需要注意的是", "值得指出的是", "应该指出的是", "应该说明的是", "值得说明的是",
+    "值得强调的是", "需要说明一点", "不可否认的是", "显而易见的是", "统而言之",
+    "简言之", "从总体上来看", "从总体上看", "不难理解", "不得不说",
+    "特别需要指出的是", "特别值得注意的是",
 )
 
 EN_FILLERS = (
@@ -35,6 +40,10 @@ EN_FILLERS = (
     "In addition", "In summary", "In conclusion", "To sum up", "Taken together",
     "Overall", "In fact", "In essence", "In brief", "In short", "In a nutshell",
     "All in all", "By and large", "To conclude", "To summarize", "Briefly",
+    # v1.2.0: formulaic English discourse openers
+    "In other words", "That is to say", "Put simply", "Simply put",
+    "To put it simply", "Needless to say", "As is well known", "As we all know",
+    "As is widely known",
 )
 
 EN_THAT_CLAUSES = (
@@ -44,6 +53,11 @@ EN_THAT_CLAUSES = (
     "It should be mentioned that", "There is no doubt that",
     "It is widely known that", "It is generally believed that", "It can be seen that",
     "It is often said that", "It goes without saying that",
+    # v1.2.0: meta-discourse that-clauses
+    "It is important to realize that", "It must be noted that",
+    "It is worth mentioning that", "It is worth emphasizing that",
+    "It is worth pointing out that", "It should be kept in mind that",
+    "It is necessary to note that", "One should note that", "We should note that",
 )
 
 EN_WORDY = [
@@ -76,7 +90,34 @@ EN_WORDY = [
     (r"\ban? (?:large|huge|substantial) (?:number|amount) of\b", "many"),
     (r"\bfor the reason that\b", "because"),
     (r"\bin the vicinity of\b", "near"),
+    (r"\bin light of the fact that\b", "because"),
+    (r"\bon account of the fact that\b", "because"),
+    (r"\bin view of the fact that\b", "because"),
     (r"\bthe fact that\b", "that"),
+    # v1.2.0: high-precision English wordy phrases -> shorter equivalent
+    (r"\bon the basis of\b", "based on"),
+    (r"\bin the field of\b", "in"),
+    (r"\bin the area of\b", "in"),
+    (r"\bwith regard to\b", "on"),
+    (r"\bwith respect to\b", "on"),
+    (r"\bin relation to\b", "on"),
+    (r"\ba variety of\b", "various"),
+    (r"\ba wide range of\b", "various"),
+    (r"\ba great deal of\b", "much"),
+    (r"\ba large amount of\b", "much"),
+    (r"\ba considerable amount of\b", "much"),
+    (r"\ba significant number of\b", "many"),
+    (r"\ba considerable number of\b", "many"),
+    (r"\bis capable of\b", "can"),
+    (r"\bare capable of\b", "can"),
+    (r"\bas a consequence of\b", "because of"),
+    (r"\bwith the aim of\b", "to"),
+    (r"\bby means of\b", "by"),
+    (r"\bin the direction of\b", "toward"),
+    (r"\bso as to\b", "to"),
+    (r"\bin an effort to\b", "to"),
+    (r"\beach and every\b", "each"),
+    (r"\bfirst and foremost\b", "first"),
 ]
 
 CN_WORDY = [
@@ -85,6 +126,12 @@ CN_WORDY = [
     (r"目的是为了", "目的是"),
     (r"原因是因为", "原因是"),
     (r"能够", "能"),
+    # v1.2.0: high-precision Chinese wordy phrases -> shorter equivalent
+    (r"在([^，。；：\n]{1,18}?)的过程中", r"在\1中"),
+    (r"截至目前为止", "截至目前"),
+    (r"到目前为止", "目前"),
+    (r"对于([^，。；：\n]{1,16}?)而言", r"对\1而言"),
+    (r"从([^，。；：\n]{1,14}?)的角度来看", r"从\1角度看"),
 ]
 
 _CN_VAL = (
@@ -116,6 +163,23 @@ CN_PROMO = [
     (re.compile(
         r"[，,]?\s*以期[^。！？!?\n]{0,48}?(?:提供|贡献|奠定)[^。！？!?\n]{0,24}"),
      "empty_purpose_tail"),
+    # v1.2.0: evaluative tails with an explicit object ("对X具有…意义/价值/作用",
+    # "在X方面具有…前景/价值", "为X的研究/设计/应用提供了…参考/支撑/思路")
+    (re.compile(
+        r"[，,]\s*对[^，。；：]{1,24}?(?:具有|有着)(?:重要|重大|深远|积极)?的?"
+        r"(?:指导|参考|借鉴|推动|实践|理论|现实)?(?:意义|价值|作用)"),
+     "empty_value_to"),
+    (re.compile(
+        r"[，,]\s*在[^，。；：]{1,16}?(?:方面|领域|环节|场景)?(?:具有|有着|展现出?)"
+        r"(?:重要|广阔|巨大|良好)?的?"
+        r"(?:应用|推广|发展|参考)?(?:前景|价值|意义|潜力|作用)"),
+     "empty_value_in"),
+    (re.compile(
+        r"[，,]\s*(?:也|还|可)?为[^，。；：]{0,26}?"
+        r"(?:研究|工作|实践|应用|教学|设计|决策|开发|推广|检测|评估|管理|生产|工程)"
+        r"(?:提供|奠定)了?[^，。；：]{0,14}?"
+        r"(?:参考|借鉴|启示|依据|基础|支撑|思路|视角|方向|方法|途径|方案)"),
+     "empty_reference_tail_v2"),
 ]
 
 CN_PROMO_SENTENCE = [
@@ -145,6 +209,15 @@ EN_PROMO = [
         r",\s*(?:highlighting|underscoring|emphasizing)\s+(?:the\s+)?"
         r"(?:importance|significance|value|role)\s+of\s+[^,.;\n]+"),
      "empty_highlight_tail"),
+    # v1.2.0: evaluative English tails ("which sheds new light on X",
+    # ", thereby contributing to a better understanding of X")
+    (re.compile(
+        r",\s*(?:which\s+)?(?:sheds?|casts?)\s+(?:new\s+)?light\s+on\s+[^,.;\n]+"),
+     "empty_shed_light_tail"),
+    (re.compile(
+        r",\s*(?:thereby\s+|thus\s+)?contributing\s+to\s+(?:a\s+)?"
+        r"(?:better|deeper|more\s+comprehensive|clearer)?\s*understanding\s+of\s+[^,.;\n]+"),
+     "empty_contribution_tail"),
 ]
 
 EN_PROMO_SENTENCE = re.compile(
@@ -173,7 +246,10 @@ EN_ORDINAL_RE = re.compile(
 _RESTATE_LEAD = re.compile(
     r"^(?:这一结果|该结果|此结果|这一发现|该发现|这些结果|上述结果|上述发现)"
     r"(?:说明|表明|显示|证实|意味着|提示)[，,：:]?\s*"
-    r"|^(?:换言之|换句话说|也就是说|简而言之|总之|综上)[，,：:]?\s*")
+    r"|^(?:换言之|换句话说|也就是说|简而言之|总之|综上)[，,：:]?\s*"
+    r"|^(?:[Tt]his|[Tt]hese|[Tt]he)\s+(?:results?|findings?|observations?|data)\s+"
+    r"(?:suggest|suggests|indicate|indicates|show|shows|demonstrate|demonstrates"
+    r"|confirm|confirms|imply|implies|mean|means|reveal|reveals)[,\s]+")
 
 
 def _norm_sentence(text):
@@ -417,25 +493,41 @@ class _Session:
             did = False
             for i in range(len(spans) - 1, 0, -1):
                 a, b = spans[i]
-                pa, pb = spans[i - 1]
                 s_cur = self.text[a:b]
-                s_prev = self.text[pa:pb]
                 n_cur = _norm_sentence(s_cur)
-                n_prev = _norm_sentence(s_prev)
-                if len(_squash(n_cur)) < 10 or len(_squash(n_prev)) < 10:
+                if len(_squash(n_cur)) < 10:
                     continue
-                duplicate = (textscan.similarity(n_cur, n_prev) >= 0.75
-                             or _squash(n_cur) in _squash(n_prev))
-                if not duplicate and _RESTATE_LEAD.match(s_cur.strip()):
-                    # explicit restatement lead ("这一结果说明…") with most of its
-                    # content bigrams already present in the previous sentence
-                    bc, bp = textscan.bigrams(n_cur), textscan.bigrams(n_prev)
-                    if bc and len(bc & bp) / float(len(bc)) >= 0.55:
+                cur_sq = _squash(n_cur)
+                cur_bc = textscan.bigrams(n_cur)
+                duplicate = False
+                for j in range(i - 1, -1, -1):
+                    pa, pb = spans[j]
+                    s_prev = self.text[pa:pb]
+                    n_prev = _norm_sentence(s_prev)
+                    if len(_squash(n_prev)) < 10:
+                        continue
+                    adjacent = (j == i - 1)
+                    prev_sq = _squash(n_prev)
+                    # v1.2.0: repetition is checked against every earlier sentence
+                    # in the same target (trend restatements are not always adjacent);
+                    # non-adjacent matches use a stricter threshold.
+                    thr = 0.75 if adjacent else 0.82
+                    if (textscan.similarity(n_cur, n_prev) >= thr
+                            or cur_sq in prev_sq):
                         duplicate = True
+                    elif _RESTATE_LEAD.match(s_cur.strip()):
+                        # explicit restatement lead ("这一结果说明…") with most of
+                        # its content bigrams already present in an earlier sentence
+                        bp = textscan.bigrams(n_prev)
+                        contain = 0.55 if adjacent else 0.62
+                        if cur_bc and len(cur_bc & bp) / float(len(cur_bc)) >= contain:
+                            duplicate = True
+                    if duplicate:
+                        break
                 if not duplicate:
                     continue
                 cand = self.text[:a] + self.text[b:]
-                if self._commit(s_cur, "", cand, "adjacent_restatement", "repetition", relax_strict=True):
+                if self._commit(s_cur, "", cand, "restatement_drop", "repetition", relax_strict=True):
                     did = True
                     break
             if not did:
