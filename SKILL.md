@@ -7,7 +7,7 @@ description: 科研写作保真改写：从含编号/黄色高亮的 .docx 原�
 
 场景：编辑已在 Word 原稿里用编号（E01、E02…）与黄色高亮圈定 8—9 处“AI 味”句段，要求作者交付**可直接替换原文的逐段成稿**与**保真核对表**。本 Skill 用确定性规则完成两件事：
 
-1. **改得更好（四式）**：**删**无信息套式/元话语（众所周知、值得注意的是、It is worth noting that 等）与空泛拔高（“具有重要的理论意义和广阔的应用前景”“以期为后续研究提供参考”等）；**整**句首机械枚举（同段 ≥2 个“首先/其次/最后”“First/Second/Finally”才删）；**压**冗长短语为等义简洁表达、删与前句近重复的复述句；**落**无具体命题承接的抽象表态（删除而不编造新句）。
+1. **改得更好（四式）**：**删**无信息套式/元话语（众所周知、需要注意的是、值得注意的是、It is worth noting that、In other words、It is worth mentioning that 等）与空泛拔高（“具有重要的理论意义和广阔的应用前景”“对X具有重要的指导意义”“在X领域具有广阔的应用前景”“为X的设计提供了参考”“以期为后续研究提供参考”“which sheds new light on X”等）；**整**句首机械枚举（同段 ≥2 个“首先/其次/最后”“First/Second/Finally”才删）；**压**冗长短语为等义简洁表达、删与更早句近重复的复述句（相邻或同段非相邻均检查）；**落**无具体命题承接的抽象表态（删除而不编造新句）。
 2. **一字不丢保真**：不新增任何事实、数据、引文或结论；数值/引文/否定逐次守恒，限定、增强语、研究状态、比较方向、术语至少保留一次；每条改动逐项回查并在保真核对表中给出原文/改稿依据。
 
 ## 一、运行时位置与十件产物
@@ -58,11 +58,11 @@ description: 科研写作保真改写：从含编号/黄色高亮的 .docx 原�
 
 | 类别 | 式 | 处理 | 中文命中示例 | 英文命中示例 |
 |---|---|---|---|---|
-| `filler` | 删 | 删除句首/分句首无信息套式及其后标点，保留后文原句 | 众所周知 / 不难看出 / 由此可见 / 值得注意的是 / 需要指出的是 / 综上所述 / 总而言之 / 总的来说 / 换言之 / 也就是说 | It is well known that / It is worth noting that / There is no doubt that / Notably, / Moreover, / Overall, / Taken together, / In fact, |
-| `empty_promotion` | 落 | 删除无具体命题承接的空泛拔高与抽象表态（不含数值；句级删除限 ≤46 字且无数字） | “，具有重要的理论意义和广阔的应用前景”“，具有广阔的应用前景”“，以期为后续研究提供参考”“。该方法具有重要的理论意义和实践价值。”“，为后续研究提供了参考” | “, which is of great significance”“, providing valuable insights for instructors”“These findings provide important implications for X.” |
+| `filler` | 删 | 删除句首/分句首无信息套式及其后标点，保留后文原句 | 众所周知 / 不难看出 / 由此可见 / 值得注意的是 / 需要注意的是 / 值得指出的是 / 需要指出的是 / 综上所述 / 总而言之 / 简言之 / 换言之 / 也就是说 / 统而言之 | It is well known that / It is worth noting that / It is worth mentioning that / There is no doubt that / In other words, / As we all know, / Notably, / Moreover, / Overall, / Taken together, / In fact, |
+| `empty_promotion` | 落 | 删除无具体命题承接的空泛拔高与抽象表态（不含数值；句级删除限 ≤46 字且无数字） | “，具有重要的理论意义和广阔的应用前景”“，具有广阔的应用前景”“，以期为后续研究提供参考”“，对风电场运维具有重要的指导意义”“，在叶片运维领域具有广阔的应用前景”“，为检测系统的工程设计提供了参考”“。该方法具有重要的理论意义和实践价值。” | “, which is of great significance”“, providing valuable insights for instructors”“, which sheds new light on X”“, thereby contributing to a better understanding of X”“These findings provide important implications for X.” |
 | `mechanical_structure` | 整 | 同段句首出现 ≥2 个不同枚举标记时删除这些标记（单个不删，避免误删步骤顺序） | 首先， / 其次， / 最后， / 第一， / 其一， / 一是， | First, / Second, / Finally, / Firstly, / Thirdly, |
-| `wordiness` | 压 | 冗长短语换等义更短表达 | 由于X的原因→由于X；当前情况下→当前；目的是为了→目的是；能够→能 | in order to→to；due to the fact that→because；prior to→before；the fact that→that；a large number of→many；a total of 60→60 |
-| `repetition` | 压 | 相邻句近重复（去首部“这一结果说明/换言之”等后 bigram Jaccard ≥ 0.75 或整句包含）时删除后一句；删后整段压缩比下限放宽为 `0.6×max_trim_ratio` | “X 为 68.4%。这一结果说明 X 为 68.4%。”→保留前句 | 同理（相邻近重复句） |
+| `wordiness` | 压 | 冗长短语换等义更短表达 | 由于X的原因→由于X；当前情况下→当前；目的是为了→目的是；能够→能；在X的过程中→在X中；对于X而言→对X而言；从X的角度来看→从X角度看；截至目前为止→截至目前 | in order to→to；due to the fact that→because；on the basis of→based on；a wide range of→various；a significant number of→many；is capable of→can；so as to→to；each and every→each；the fact that→that；a large number of→many；a total of 60→60 |
+| `repetition` | 压 | 目标段内近重复：靠后句与任一**更早句**（相邻或非相邻）去首部复述导语（“这一结果说明”“上述结果表明/显示”“换言之”等）后 bigram Jaccard ≥ 0.75（相邻）/ ≥ 0.82（非相邻）或整句包含时删除该复述句；显式复述导语句与更早句 bigram 包含度 ≥ 0.55（相邻）/ ≥ 0.62（非相邻）也删；删后整段压缩比下限放宽为 `0.6×max_trim_ratio` | “X 为 68.4%。这一结果说明 X 为 68.4%。”→保留前句；“A 为 18%。B 为 6%。上述结果表明，A 为 18%。”→保留前两句 | 同理（相邻或段内非相邻近重复句） |
 | `sentence_split` | 拆 | 已有缩短改动且长句（中文 >70 字、英文 >140 字符）含分号时拆为两句（仅在同次运行有净缩短时启用） | “；”→ “。”（70 字以上长句） | “; ” → “. ” |
 
 **判定与护栏**
@@ -70,7 +70,7 @@ description: 科研写作保真改写：从含编号/黄色高亮的 .docx 原�
 - **R2 不新增任何内容**：规则右侧只有等义更短表达或空串，不生成新事实、新数据、新引文、新结论、新修饰；`落` 只删抽象表态，不补写句子。
 - **R3 原句更短才算改写**：`chars_after < chars_before` 且整段压缩比 ≥ 下限（去空白字符计；默认下限 `0.30`，可用 `author_preferences.max_trim_ratio` 配置，夹取到 0.3—0.9；含 `repetition` 改动时该次下限为 `0.6×` 下限）；未命中规则或命中后无变化 → `status=kept_original`，改稿等于原文；低于下限 → 回滚原文并记 `ratio_guard_reverted`。
 - **R4 保真守恒（硬约束）**：改写前后按 8 类受保护词项核对——`number`（数字/小数/百分号）、`citation`（作者-年份括号、[n]、（作者，年）等）、`negation`（不/未/无/无法/并未/并非/not/no/never/without/cannot 等）、`hedge`（可能/或许/提示/表明/显示/大约/初步/may/might/could/suggest/indicate/possibly/likely 等）、`booster`（显著/明显/首次/关键/极大/significantly/novel/demonstrate/confirm 等）、`status`（计划/拟/待/未来/下一步/假设/模拟/示例/will/future/proposed/preliminary 等）、`direction`（高于/低于/增加/降低/提高/减少/higher/lower/increase/decrease 等）、`term`（`[A-Z]{2,}` 缩写、引号/书名号/方括号术语）。**每一个原文词项在改稿中至少出现一次**（`missing` 为空；重复复述句被压缩时，保留句中仍携带同一词项）；`number`/`citation`/`negation` 另须**零新增**（`added` 为空）。违反 → 该条改动不落盘；若最终仍违反（不应发生）→ 整目标回滚并记 `fidelity_guard_reverted`。
-- **R5 套式词先遮蔽再提取**：提取受保护词项前，先把将被删除的套式/冗长短语/枚举标记/保留术语（`preserve_terms`）遮蔽为空格或占位符，避免“不难看出”“First”“不可否认”里的否定词或 booster 被误判。
+- **R5 套式词先遮蔽再提取**：提取受保护词项前，先把将被删除的套式/冗长短语/枚举标记/保留术语（`preserve_terms`）/显式复述导语（如“上述结果表明”“这一结果说明”）遮蔽为空格或占位符，避免“不难看出”“First”“不可否认”“（上述结果）表明”里的否定词、booster 或报告动词被误判（复述导语中的报告动词不是对命题本身的限定）。
 - **R6 比例与清理**：删除后清理重复标点与多余空格，英文句首及句号后首字母大写；不做同义替换（除表中固定短语）、不调语序、不改数字格式。
 - **R7 高亮覆盖判定**：某个高亮文本能被至少一条 `edits.before` 包含（去空白比较），或该高亮恰为 `preserve_terms` 中的保留术语 → `addressed=true`；否则 `all_highlights_addressed=false`，核对表追加一条 `needs_human_review`（不谎称已改善）。
 - **R8 保真优先于表达**：涉及研究状态、条件、否定、引文、数值、比较方向的任何改写都不做；候选改动若会丢失任何受保护词项即自动跳过，宁可保留原文并标待复核。
