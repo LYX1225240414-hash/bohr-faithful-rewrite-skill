@@ -10,8 +10,8 @@
     },
     {
       "name": "rewrites.json",
-      "sha256": "bd66625ee6e8f0c7615132eedf5bfc396f1d4e26e03cece3a11402d945ec930e",
-      "bytes": 13091
+      "sha256": "6a1907c0e8dd8a7d816a3e9a5223df53553c29389a4779623ea67d408ed178a2",
+      "bytes": 13087
     },
     {
       "name": "checklist.json",
@@ -45,7 +45,7 @@
     },
     {
       "name": "run-log.json",
-      "sha256": "eb5a22f13b78c5a921f9becd4cf4513913639ec849e9a33c3c15282b0019a5a1",
+      "sha256": "f02e4dfb1e15cc7bff0c30cd78f12b85720b253342260299a3b0e71943ba959a",
       "bytes": 3307
     }
   ]
