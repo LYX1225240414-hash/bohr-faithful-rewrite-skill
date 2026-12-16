@@ -50,6 +50,37 @@ FILLER_MASK = [
     "Firstly", "Secondly", "Thirdly", "Fourthly", "Lastly", "Finally",
     "First", "Second", "Third", "Fourth",
     "目的是", "原因是",
+    # v1.2.0 additions: new CN/EN meta-discourse, wordy phrases and tails that
+    # rewrite.py may delete (masked before protected-token extraction).
+    "需要注意的是", "值得指出的是", "应该指出的是", "应该说明的是", "值得说明的是",
+    "值得强调的是", "需要说明一点", "不可否认的是", "显而易见的是", "统而言之",
+    "简言之", "从总体上来看", "从总体上看", "不难理解", "不得不说",
+    "特别需要指出的是", "特别值得注意的是",
+    "In other words", "That is to say", "Put simply", "Simply put",
+    "To put it simply", "Needless to say", "As is well known", "As we all know",
+    "As is widely known",
+    "It is important to realize that", "It must be noted that",
+    "It is worth mentioning that", "It is worth emphasizing that",
+    "It is worth pointing out that", "It should be kept in mind that",
+    "It is necessary to note that", "One should note that", "We should note that",
+    "on the basis of", "in the field of", "in the area of", "with regard to",
+    "with respect to", "in relation to", "a variety of", "a wide range of",
+    "a great deal of", "a large amount of", "a considerable amount of",
+    "a significant number of", "a considerable number of", "is capable of",
+    "are capable of", "as a consequence of", "in light of the fact that",
+    "on account of the fact that", "in view of the fact that", "with the aim of",
+    "by means of", "in the direction of", "so as to", "in an effort to",
+    "each and every", "first and foremost",
+    # v1.2.0: explicit restatement leads (meta-discourse shells whose reporting
+    # verb such as 表明/显示 is not a substantive hedge of the sentence claim)
+    "这一结果表明", "这一结果说明", "这一结果显示", "这一结果提示", "这一结果证实",
+    "这一结果意味着", "这一结果证明", "该结果表明", "该结果说明", "该结果显示",
+    "该结果提示", "该结果证实", "该结果意味着", "此结果表明", "此结果说明",
+    "此结果显示", "此结果提示", "上述结果表明", "上述结果显示", "上述结果说明",
+    "上述结果提示", "上述结果证实", "上述结果意味着", "上述发现表明", "上述发现显示",
+    "上述发现说明", "上述发现提示", "这一发现表明", "这一发现显示", "这一发现说明",
+    "这一发现提示", "该发现表明", "该发现显示", "该发现说明", "该发现提示",
+    "这些结果表明", "这些结果显示", "这些结果说明", "这些结果提示",
 ]
 
 
